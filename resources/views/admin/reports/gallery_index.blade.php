@@ -103,21 +103,25 @@
     </div>
 </div>
 
-<!-- Like & Download per Kategori -->
-<div class="card mb-4">
-    <div class="card-header">
-        <h5 class="card-title mb-0">📊 Statistik per Kategori</h5>
+<!-- Laporan Like & Download per Kategori -->
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">📊 Laporan Like & Download Berdasarkan Kategori</h5>
     </div>
     <div class="card-body">
+        <div class="alert alert-info mb-3">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Informasi:</strong> Laporan ini menampilkan total jumlah like dan download yang dikelompokkan berdasarkan kategori galeri.
+        </div>
         <div class="table-responsive">
             <table class="table table-striped table-hover">
-                <thead>
+                <thead class="table-dark">
                     <tr>
-                        <th>No</th>
-                        <th>Kategori</th>
-                        <th>Total Foto</th>
-                        <th>Total Like</th>
-                        <th>Total Download</th>
+                        <th width="5%">No</th>
+                        <th width="35%">Kategori</th>
+                        <th width="20%" class="text-center">Total Foto</th>
+                        <th width="20%" class="text-center">Total Like</th>
+                        <th width="20%" class="text-center">Total Download</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -125,70 +129,44 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td><strong>{{ $stat['nama'] }}</strong></td>
-                        <td><span class="badge bg-info">{{ $stat['total_fotos'] }}</span></td>
-                        <td><span class="badge bg-success">{{ $stat['total_likes'] }}</span></td>
-                        <td><span class="badge bg-warning">{{ $stat['total_downloads'] }}</span></td>
+                        <td class="text-center">
+                            <span class="badge bg-info fs-6">{{ $stat['total_fotos'] }} foto</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-success fs-6">
+                                <i class="fas fa-heart me-1"></i>{{ $stat['total_likes'] }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-warning text-dark fs-6">
+                                <i class="fas fa-download me-1"></i>{{ $stat['total_downloads'] }}
+                            </span>
+                        </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted">Tidak ada data kategori</td>
+                        <td colspan="5" class="text-center text-muted">Tidak ada data kategori pada periode ini</td>
                     </tr>
                     @endforelse
                 </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-<!-- Daftar Foto dengan Like & Download -->
-<div class="card">
-    <div class="card-header">
-        <h5 class="card-title mb-0">📸 Detail Foto - Like & Download per Foto</h5>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-striped table-hover">
-                <thead>
+                <tfoot class="table-light">
                     <tr>
-                        <th>No</th>
-                        <th>Foto</th>
-                        <th>Judul</th>
-                        <th>Kategori</th>
-                        <th>Like</th>
-                        <th>Download</th>
-                        <th>Tanggal Upload</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($fotos as $index => $foto)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img src="{{ asset('storage/'.$foto->path) }}" alt="{{ $foto->judul }}" 
-                                 style="width:50px;height:40px;object-fit:cover;border-radius:4px;">
-                        </td>
-                        <td>{{ $foto->judul }}</td>
-                        <td>
-                            <span class="badge bg-secondary">{{ $foto->kategori->nama ?? '-' }}</span>
-                        </td>
-                        <td>
-                            <span class="badge bg-success">
-                                <i class="fas fa-heart"></i> {{ $foto->likes_count_period ?? 0 }}
+                        <th colspan="2" class="text-end">TOTAL KESELURUHAN:</th>
+                        <th class="text-center">
+                            <span class="badge bg-info fs-6">{{ $summary['total_photos'] }} foto</span>
+                        </th>
+                        <th class="text-center">
+                            <span class="badge bg-success fs-6">
+                                <i class="fas fa-heart me-1"></i>{{ $summary['total_likes'] }}
                             </span>
-                        </td>
-                        <td>
-                            <span class="badge bg-warning">
-                                <i class="fas fa-download"></i> {{ $foto->downloads_count_period ?? 0 }}
+                        </th>
+                        <th class="text-center">
+                            <span class="badge bg-warning text-dark fs-6">
+                                <i class="fas fa-download me-1"></i>{{ $summary['total_downloads'] }}
                             </span>
-                        </td>
-                        <td>{{ $foto->created_at->format('d/m/Y') }}</td>
+                        </th>
                     </tr>
-                    @empty
-                    <tr>
-                        <td colspan="7" class="text-center text-muted">Tidak ada foto pada periode ini</td>
-                    </tr>
-                    @endforelse
-                </tbody>
+                </tfoot>
             </table>
         </div>
     </div>
@@ -197,7 +175,273 @@
 
 @section('styles')
 <style>
-    /* Responsive untuk Summary Cards */
+    /* ========================================
+       PROFESSIONAL REPORT STYLING - BLUE THEME
+       ======================================== */
+    
+    /* Modern Card Styling */
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(26, 43, 107, 0.08);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 12px rgba(26, 43, 107, 0.12);
+        transform: translateY(-1px);
+    }
+    
+    /* Enhanced Card Headers */
+    .card-header {
+        background: #3b82f6;
+        border: none;
+        padding: 0.85rem 1rem;
+        border-bottom: none;
+    }
+    
+    .card-header h5 {
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.1px;
+        color: #ffffff;
+        margin: 0;
+    }
+    
+    .card-body {
+        padding: 1.25rem;
+        background: #ffffff;
+    }
+    
+    /* Summary Cards with Blue Theme */
+    .col-md-3 .card {
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    .col-md-3 .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    
+    .col-md-3 .card.bg-primary {
+        background: #3b82f6 !important;
+    }
+    
+    .col-md-3 .card.bg-info {
+        background: #3b82f6 !important;
+    }
+    
+    .col-md-3 .card.bg-success {
+        background: #10b981 !important;
+    }
+    
+    .col-md-3 .card.bg-warning {
+        background: #f59e0b !important;
+    }
+    
+    .col-md-3 .card .fs-4 {
+        font-size: 1.5rem !important;
+        font-weight: 700;
+        text-shadow: none;
+        margin-bottom: 0.25rem;
+    }
+    
+    .col-md-3 .card .small {
+        font-size: 0.75rem;
+        font-weight: 500;
+        opacity: 0.95;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+    }
+    
+    /* Professional Table Styling - Blue Theme */
+    .table-responsive {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    
+    .table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    
+    .table thead {
+        background: #3b82f6;
+    }
+    
+    .table thead th {
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+        padding: 0.65rem 0.5rem;
+        border: none;
+        vertical-align: middle;
+    }
+    
+    .table tbody tr {
+        transition: all 0.2s ease;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .table tbody tr:hover {
+        background: #f9fafb;
+    }
+    
+    .table tbody td {
+        padding: 0.6rem 0.5rem;
+        vertical-align: middle;
+        color: #333333;
+        font-size: 0.8rem;
+        border: none;
+    }
+    
+    .table tbody td:first-child {
+        font-weight: 600;
+        color: #1a2b6b;
+    }
+    
+    .table tfoot {
+        background: #f3f4f6;
+        border-top: 2px solid #d1d5db;
+    }
+    
+    .table tfoot th {
+        padding: 0.7rem 0.5rem;
+        font-weight: 700;
+        color: #1a2b6b;
+        font-size: 0.8rem;
+        border: none;
+    }
+    
+    /* Modern Alert Box - Blue Theme */
+    .alert-info {
+        background: #dbeafe;
+        border: 1px solid #93c5fd;
+        border-radius: 6px;
+        padding: 0.75rem 0.85rem;
+        color: #1e40af;
+        font-size: 0.8rem;
+        box-shadow: none;
+    }
+    
+    .alert-info i {
+        color: #3b82f6;
+        font-size: 0.85rem;
+    }
+    
+    .alert-info strong {
+        color: #1e40af;
+    }
+    
+    /* Enhanced Badges - Blue Theme */
+    .badge {
+        padding: 0.3rem 0.5rem;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 0.7rem;
+        letter-spacing: 0.05px;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+    
+    .badge:hover {
+        opacity: 0.9;
+    }
+    
+    .badge.bg-info {
+        background: #3b82f6 !important;
+    }
+    
+    .badge.bg-success {
+        background: #10b981 !important;
+    }
+    
+    .badge.bg-warning {
+        background: #f59e0b !important;
+        color: #ffffff !important;
+    }
+    
+    .badge.bg-secondary {
+        background: #6b7280 !important;
+    }
+    
+    .badge i {
+        margin-right: 0.2rem;
+        font-size: 0.65rem;
+    }
+    
+    /* Filter Section Styling - Blue Theme */
+    .form-select {
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
+        background-color: #ffffff;
+    }
+    
+    .form-select:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.75rem;
+        margin-bottom: 0.4rem;
+        letter-spacing: 0.1px;
+    }
+    
+    .btn-primary {
+        background: #3b82f6;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.1px;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+        background: #2563eb;
+        transform: none;
+    }
+    
+    /* Typography Enhancements */
+    strong {
+        font-weight: 600;
+        color: #1a2b6b;
+    }
+    
+    .text-muted {
+        color: #666666 !important;
+    }
+    
+    /* Spacing Improvements */
+    .mb-4 {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* Icon Consistency */
+    i.fas, i.fa {
+        vertical-align: middle;
+    }
+
+    /* ========================================
+       RESPONSIVE STYLING
+       ======================================== */
+    
     @media (max-width: 768px) {
         .row.g-3 {
             gap: 0.75rem;
@@ -207,12 +451,19 @@
             margin-bottom: 0.75rem;
         }
 
-        .card p-3 {
-            padding: 1rem !important;
+        .card-body {
+            padding: 1.25rem;
         }
 
-        .fs-4 {
+        .col-md-3 .card .fs-4 {
             font-size: 1.5rem !important;
+        }
+        
+        .table thead th,
+        .table tbody td,
+        .table tfoot th {
+            padding: 0.8rem 0.7rem;
+            font-size: 0.8rem;
         }
     }
 
@@ -229,12 +480,16 @@
             padding: 0.75rem !important;
         }
 
-        .fs-4 {
-            font-size: 1.25rem !important;
+        .col-md-3 .card .fs-4 {
+            font-size: 1.5rem !important;
         }
 
         .small {
             font-size: 0.75rem;
+        }
+
+        .card-body {
+            padding: 1rem;
         }
 
         /* Form responsiveness */
@@ -265,68 +520,53 @@
 
         .table th,
         .table td {
-            padding: 0.5rem 0.3rem;
+            padding: 0.7rem 0.5rem;
             white-space: nowrap;
         }
 
-        .table td img {
-            width: 40px !important;
-            height: 32px !important;
-        }
-
         .badge {
-            font-size: 0.65rem;
-            padding: 0.25rem 0.4rem;
+            font-size: 0.7rem;
+            padding: 0.35rem 0.6rem;
         }
 
         /* Card adjustments */
         .card-header h5 {
             font-size: 0.95rem;
         }
-
-        .card-body {
-            padding: 0.75rem;
-        }
     }
 
     @media (max-width: 400px) {
-        .card p-3 {
-            padding: 0.5rem !important;
+        .col-md-3 .card {
+            padding: 0.65rem !important;
         }
 
-        .fs-4 {
-            font-size: 1.1rem !important;
+        .col-md-3 .card .fs-4 {
+            font-size: 1.3rem !important;
         }
 
         .table {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
         }
 
         .table th,
         .table td {
-            padding: 0.4rem 0.2rem;
+            padding: 0.6rem 0.4rem;
         }
-
-        .table td img {
-            width: 35px !important;
-            height: 28px !important;
+        
+        .badge {
+            font-size: 0.65rem;
+            padding: 0.3rem 0.5rem;
         }
-    }
-
-    /* Ensure cards look good on all devices */
-    .card {
-        border-radius: 12px;
-        overflow: hidden;
     }
 
     /* Better mobile card spacing */
     @media (max-width: 576px) {
         .mb-4 {
-            margin-bottom: 1rem !important;
+            margin-bottom: 1.25rem !important;
         }
 
         .card {
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
         }
     }
 </style>

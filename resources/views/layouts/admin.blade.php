@@ -24,7 +24,7 @@
     <style>
         :root {
             /* Theme colors */
-            --blue-dark: #1a2b6b;   /* sidebar/navbar bg - dark blue */
+            --blue-dark: #1a2b6b;   /* sidebar bg - dark blue */
             --blue-medium: #3b82f6; /* active/hover - royal blue */
             --cyan: #00bfff;        /* icons/primary buttons/accents - sky blue */
             --text-dark: #333333;   /* body text */
@@ -280,7 +280,7 @@
             width: calc(100% - var(--sidebar-width));
             max-width: calc(100% - var(--sidebar-width));
             overflow-x: hidden;
-            padding: 80px 20px 20px 20px;
+            padding: 20px 20px 20px 20px;
             position: relative;
             background: transparent;
             min-height: 100vh;
@@ -336,54 +336,6 @@
             word-wrap: break-word;
         }
 
-        .navbar {
-            display: flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.85);
-            border-bottom: 1px solid rgba(26, 61, 156, 0.08);
-            padding: 0.5rem 1.5rem;
-            position: fixed;
-            top: 0;
-            right: 0;
-            left: var(--sidebar-width);
-            z-index: 1030;
-            height: 60px;
-            margin: 0;
-            width: calc(100% - var(--sidebar-width));
-            transition: background-color 0.3s ease;
-        }
-        
-        .navbar:hover {
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        @media (max-width: 767.98px) {
-            .navbar {
-                left: 0;
-                width: 100%;
-                max-width: 100%;
-                height: 60px;
-                padding: 0.4rem 0.8rem;
-            }
-        }
-
-        .navbar-brand {
-            font-weight: 700;
-            color: var(--blue-dark);
-            font-size: 1.25rem;
-            margin: 0;
-        }
-
-        .navbar-text {
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 0.9rem;
-            margin: 0;
-        }
-
-        .navbar-nav {
-            align-items: center;
-        }
 
         .page-content {
             padding: 1rem 1.5rem;
@@ -470,14 +422,9 @@
                 margin-left: 200px;
                 width: calc(100% - 200px);
                 max-width: calc(100% - 200px);
-                padding: 70px 15px 15px 15px;
+                padding: 15px 15px 15px 15px;
             }
 
-            .navbar {
-                left: 200px;
-                width: calc(100% - 200px);
-                padding: 0.4rem 1rem;
-            }
 
             .nav-link {
                 font-size: 0.8rem;
@@ -518,22 +465,9 @@
                 margin-left: 0;
                 width: 100%;
                 max-width: 100%;
-                padding: 70px 15px 15px 15px;
+                padding: 15px 15px 15px 15px;
             }
 
-            .navbar {
-                left: 0;
-                width: 100%;
-                padding: 0.5rem 1rem;
-            }
-
-            .navbar-brand {
-                font-size: 1.1rem;
-            }
-
-            .navbar-text {
-                font-size: 0.85rem;
-            }
 
             .page-content {
                 padding: 0.75rem;
@@ -577,23 +511,9 @@
                 margin-left: 0;
                 width: 100%;
                 max-width: 100%;
-                padding: 65px 12px 12px 12px;
+                padding: 12px 12px 12px 12px;
             }
 
-            .navbar {
-                left: 0;
-                width: 100%;
-                height: 55px;
-                padding: 0.4rem 0.75rem;
-            }
-
-            .navbar-brand {
-                font-size: 1rem;
-            }
-
-            .navbar-text {
-                font-size: 0.8rem;
-            }
 
             .sidebar-title {
                 font-size: 0.85rem;
@@ -650,28 +570,9 @@
                 margin-left: 0;
                 width: 100%;
                 max-width: 100%;
-                padding: 60px 10px 10px 10px;
+                padding: 10px 10px 10px 10px;
             }
 
-            .navbar {
-                left: 0;
-                width: 100%;
-                height: 50px;
-                padding: 0.3rem 0.6rem;
-            }
-
-            .navbar-brand {
-                font-size: 0.9rem;
-            }
-
-            .navbar-text {
-                font-size: 0.75rem;
-                display: none; /* Hide on very small screens */
-            }
-
-            .navbar-text .fa-user {
-                display: inline-block;
-            }
 
             .sidebar-toggle {
                 top: 0.5rem;
@@ -815,13 +716,6 @@
                 width: 180px;
             }
 
-            .navbar-brand {
-                font-size: 0.8rem;
-            }
-
-            .navbar-text {
-                display: none;
-            }
 
             .sidebar-title {
                 font-size: 0.75rem;
@@ -873,7 +767,6 @@
         /* Print styles */
         @media print {
             .sidebar,
-            .navbar,
             .sidebar-toggle,
             .btn,
             .alert {
@@ -909,12 +802,8 @@
                 overflow-y: auto;
             }
 
-            .navbar {
-                height: 45px;
-            }
-
             .main-content {
-                padding-top: 55px;
+                padding-top: 15px;
             }
 
             .sidebar-header {
@@ -942,7 +831,6 @@
 
         /* Force hardware acceleration for smoother animations */
         .sidebar,
-        .navbar,
         .main-content,
         .card {
             -webkit-transform: translateZ(0);
@@ -1034,19 +922,6 @@
 
             <!-- Main Content -->
             <div class="main-content">
-                <!-- Top Navbar -->
-                <nav class="navbar navbar-expand-lg">
-                    <div class="container-fluid">
-                        <span class="navbar-brand mb-0 h1">@yield('page-title', 'Dashboard')</span>
-                        <div class="navbar-nav ms-auto">
-                            <span class="navbar-text">
-                                <i class="fas fa-user me-2"></i>
-                                {{ Session::get('admin_username') }}
-                            </span>
-                        </div>
-                    </div>
-                </nav>
-
                 <!-- Page Content -->
                 <div class="page-content">
 

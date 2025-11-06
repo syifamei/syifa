@@ -594,7 +594,15 @@
             box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3) !important;
         }
 
+        .btn-primary {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            color: white !important;
+        }
+
         .btn-primary:hover {
+            background-color: #0b5ed7 !important;
+            border-color: #0a58ca !important;
             transform: translateY(-2px);
             box-shadow: 0 6px 12px rgba(13, 110, 253, 0.4) !important;
         }

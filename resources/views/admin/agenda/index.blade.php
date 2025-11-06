@@ -65,10 +65,16 @@
                                 <i class="fas fa-calendar me-1"></i>
                                 {{ $agenda->scheduled_at ? $agenda->scheduled_at->format('d M Y') : 'Tidak ada tanggal' }}
                             </span>
-                            @if($agenda->scheduled_at && $agenda->scheduled_at->format('H:i') !== '00:00')
+                            @if($agenda->waktu)
                             <span class="agenda-meta-item">
                                 <i class="fas fa-clock me-1"></i>
-                                {{ $agenda->scheduled_at->format('H:i') }}
+                                {{ $agenda->waktu }}
+                            </span>
+                            @endif
+                            @if($agenda->lokasi)
+                            <span class="agenda-meta-item">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {{ $agenda->lokasi }}
                             </span>
                             @endif
                         </div>
@@ -85,7 +91,7 @@
                             <i class="fas fa-edit"></i>
                         </button>
                         <button type="button" class="btn btn-sm btn-danger-soft" 
-                                onclick="deleteAgenda({{ $agenda->id }}, '{{ $agenda->judul }}')" 
+                                onclick="deleteAgenda({{ $agenda->id }}, '{{ $agenda->title }}')" 
                                 title="Hapus">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -129,21 +135,53 @@
             </div>
             <div class="modal-body">
                 <div class="view-content">
-                    <h6 id="viewTitle" class="view-title"></h6>
-                    <p id="viewDescription" class="view-description"></p>
+                    <h6 id="viewTitle" class="view-title mb-3"></h6>
+                    <div class="alert alert-light border mb-3">
+                        <p id="viewDescription" class="view-description mb-0"></p>
+                    </div>
                     <div class="view-meta">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <strong>Tanggal:</strong> <span id="viewTanggal"></span>
+                        <div class="info-card bg-primary bg-opacity-10 border-start border-primary border-3 p-2 mb-2 rounded">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-primary text-white rounded-circle p-2 me-2">
+                                    <i class="fas fa-calendar fa-sm"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Tanggal</small>
+                                    <strong id="viewTanggal"></strong>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Waktu:</strong> <span id="viewWaktu"></span>
+                        </div>
+                        <div class="info-card bg-info bg-opacity-10 border-start border-info border-3 p-2 mb-2 rounded">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-info text-white rounded-circle p-2 me-2">
+                                    <i class="fas fa-clock fa-sm"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Waktu</small>
+                                    <strong id="viewWaktu"></strong>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Lokasi:</strong> <span id="viewLokasi"></span>
+                        </div>
+                        <div class="info-card bg-success bg-opacity-10 border-start border-success border-3 p-2 mb-2 rounded">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-success text-white rounded-circle p-2 me-2">
+                                    <i class="fas fa-map-marker-alt fa-sm"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Lokasi</small>
+                                    <strong id="viewLokasi"></strong>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Status:</strong> <span id="viewStatus"></span>
+                        </div>
+                        <div class="info-card bg-warning bg-opacity-10 border-start border-warning border-3 p-2 mb-0 rounded">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-warning text-dark rounded-circle p-2 me-2">
+                                    <i class="fas fa-info-circle fa-sm"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Status</small>
+                                    <span id="viewStatus"></span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -545,27 +583,55 @@
         border-radius: 0 0 8px 8px;
     }
 
-    .view-content { padding: 1rem 0; }
+    .view-content { padding: 0.5rem 0; }
 
     .view-title {
-        font-size: 1.2rem;
-        font-weight: 600;
+        font-size: 1.4rem;
+        font-weight: 700;
         color: #212529;
         margin-bottom: 0.75rem;
     }
 
     .view-description {
-        color: #6c757d;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        margin: 0 0 1rem 0;
+        color: #495057;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 0;
     }
 
     .view-meta {
-        background: #f8f9fa;
-        padding: 1rem;
-        border-radius: 6px;
-        border: 1px solid #e9ecef;
+        margin-top: 1rem;
+    }
+    
+    .info-card {
+        transition: all 0.3s ease;
+    }
+    
+    .info-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .icon-box {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    
+    .info-card strong {
+        font-size: 0.95rem;
+        color: #212529;
+    }
+    
+    .info-card small {
+        font-size: 0.7rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
     }
 
     /* Form Styling */
@@ -632,19 +698,6 @@ async function viewAgenda(id) {
     try {
         console.log('Fetching agenda with ID:', id);
         
-        // Try to get data from the row first (fallback)
-        const card = document.querySelector(`[data-id="${id}"]`);
-        if (card) {
-            const titleEl = card.querySelector('.agenda-item-title');
-            const descEl = card.querySelector('.agenda-item-description');
-            if (titleEl && descEl) {
-                document.getElementById('viewTitle').textContent = titleEl.textContent;
-                document.getElementById('viewDescription').textContent = descEl.textContent;
-                new bootstrap.Modal(document.getElementById('viewModal'), { backdrop: false }).show();
-                return;
-            }
-        }
-        
         const response = await fetch(`/admin/agenda/${id}`, {
             headers: {
                 'Accept': 'application/json',
@@ -693,7 +746,7 @@ async function viewAgenda(id) {
             
             // Set Tanggal
             const tanggalEl = document.getElementById('viewTanggal');
-            tanggalEl.textContent = data.data.scheduled_at ? new Date(data.data.scheduled_at).toLocaleDateString('id-ID') : '-';
+            tanggalEl.textContent = data.data.scheduled_at ? new Date(data.data.scheduled_at).toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'}) : '-';
             console.log('Tanggal set to:', tanggalEl.textContent);
             
             // Set Waktu

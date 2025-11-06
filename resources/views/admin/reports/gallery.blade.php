@@ -5,97 +5,168 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Galeri - {{ $generatedAt }}</title>
     <style>
+        /* ========================================
+           PROFESSIONAL PDF STYLING - BLUE THEME
+           ======================================== */
+        
         body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.4;
-            color: #333;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10.5px;
+            line-height: 1.6;
+            color: #333333;
             margin: 0;
-            padding: 20px;
+            padding: 25px;
+            background: #ffffff;
         }
         
+        /* Header Section */
         .header {
             text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 18px;
+            background: #ffffff;
+            padding-top: 12px;
         }
         
         .header h1 {
-            margin: 0;
-            font-size: 24px;
-            color: #2c3e50;
+            margin: 0 0 8px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a2b6b;
+            letter-spacing: 0.2px;
         }
         
         .header p {
-            margin: 5px 0;
-            color: #666;
+            margin: 4px 0;
+            color: #333333;
+            font-size: 10px;
+            line-height: 1.6;
         }
         
+        .header p strong {
+            color: #1a2b6b;
+            font-weight: 700;
+        }
+        
+        /* Statistics Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 18px;
+            margin-bottom: 35px;
         }
         
         .stat-card {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 15px;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 14px 12px;
             text-align: center;
+            box-shadow: none;
         }
         
         .stat-number {
-            font-size: 24px;
-            font-weight: bold;
-            color: #007bff;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a2b6b;
             margin-bottom: 5px;
+            letter-spacing: -0.2px;
         }
         
         .stat-label {
-            font-size: 12px;
-            color: #666;
+            font-size: 8px;
+            color: #374151;
             text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.4px;
         }
         
+        /* Section Styling */
         .section {
             margin-bottom: 25px;
+            page-break-inside: avoid;
         }
         
         .section-title {
-            font-size: 16px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #dee2e6;
-            padding-bottom: 5px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a2b6b;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #d1d5db;
+            padding-bottom: 6px;
         }
         
+        .section p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        
+        /* Professional Table Styling - Blue Theme */
         .table {
             width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 18px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: none;
         }
         
         .table th,
         .table td {
-            border: 1px solid #dee2e6;
-            padding: 8px;
+            border: 1px solid #d1d5db;
+            padding: 8px 7px;
             text-align: left;
         }
         
         .table th {
-            background-color: #f8f9fa;
-            font-weight: bold;
-            font-size: 11px;
+            background: #3b82f6;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-color: #3b82f6;
+        }
+        
+        .table tbody tr {
+            background: #ffffff;
+        }
+        
+        .table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .table tbody tr:hover {
+            background: #f3f4f6;
         }
         
         .table td {
-            font-size: 10px;
+            font-size: 9px;
+            color: #333333;
+            border-color: #d1d5db;
         }
         
+        .table td strong {
+            font-weight: 700;
+            color: #1a2b6b;
+        }
+        
+        .table tfoot {
+            background: #f3f4f6;
+            border-top: 2px solid #d1d5db;
+        }
+        
+        .table tfoot td {
+            padding: 10px 7px;
+            font-weight: 700;
+            color: #1a2b6b;
+            font-size: 9px;
+            border-color: #d1d5db;
+        }
+        
+        /* Text Alignment */
         .text-center {
             text-align: center;
         }
@@ -104,39 +175,63 @@
             text-align: right;
         }
         
+        /* Enhanced Badge Styling - Blue Theme */
         .badge {
             display: inline-block;
             padding: 2px 6px;
-            font-size: 10px;
-            font-weight: bold;
+            font-size: 8px;
+            font-weight: 700;
             border-radius: 3px;
             color: white;
+            letter-spacing: 0.1px;
         }
         
         .badge-success {
-            background-color: #28a745;
+            background: #10b981;
         }
         
         .badge-warning {
-            background-color: #ffc107;
-            color: #000;
+            background: #f59e0b;
+            color: #ffffff;
         }
         
         .badge-info {
-            background-color: #17a2b8;
+            background: #3b82f6;
         }
         
+        /* Footer Styling */
         .footer {
             margin-top: 30px;
             text-align: center;
-            font-size: 10px;
-            color: #666;
-            border-top: 1px solid #dee2e6;
-            padding-top: 10px;
+            font-size: 8.5px;
+            color: #666666;
+            border-top: 2px solid #bbdefb;
+            padding-top: 12px;
+            line-height: 1.7;
         }
         
+        .footer p {
+            margin: 4px 0;
+        }
+        
+        /* Page Break */
         .page-break {
             page-break-before: always;
+        }
+        
+        /* Typography Enhancements */
+        strong {
+            font-weight: 700;
+            color: #1a2b6b;
+        }
+        
+        /* Spacing & Layout */
+        .section p[style*="italic"] {
+            padding: 8px 12px;
+            background: #dbeafe;
+            border-left: 3px solid #3b82f6;
+            border-radius: 3px;
+            margin-bottom: 12px;
         }
     </style>
 </head>
@@ -147,10 +242,11 @@
             @if(!empty($kategori))
                 Laporan Galeri – Kategori {{ $kategori }}
             @else
-                Laporan Galeri Sekolah
+                Laporan Galeri Berdasarkan Kategori
             @endif
         </h1>
-        <p>SMKN 4 BOGOR</p>
+        <p><strong>SMKN 4 BOGOR</strong></p>
+        <p>Laporan Like & Download per Kategori Galeri</p>
         <p>Dibuat pada: {{ $generatedAt }}</p>
         <p>Periode: {{ $period }}</p>
     </div>
@@ -209,67 +305,45 @@
         </table>
     </div>
 
-    <!-- Statistik per Kategori -->
+    <!-- Laporan Utama: Statistik per Kategori -->
     <div class="section">
-        <div class="section-title">Statistik Like & Download per Kategori</div>
+        <div class="section-title">📊 Laporan Like & Download Berdasarkan Kategori</div>
+        <p style="margin-bottom: 15px; font-style: italic; color: #4a5568;">
+            Laporan ini menampilkan total jumlah like dan download yang dikelompokkan berdasarkan kategori galeri untuk periode: <strong>{{ $period }}</strong>
+        </p>
         <table class="table">
             <thead>
                 <tr>
-                    <th>No</th>
-                    <th>Kategori</th>
-                    <th>Total Foto</th>
-                    <th>Total Like</th>
-                    <th>Total Download</th>
+                    <th width="8%" class="text-center">No</th>
+                    <th width="35%">Kategori</th>
+                    <th width="19%" class="text-center">Total Foto</th>
+                    <th width="19%" class="text-center">Total Like</th>
+                    <th width="19%" class="text-center">Total Download</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($kategoriStats as $index => $stat)
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
-                    <td>{{ $stat['nama'] }}</td>
-                    <td class="text-center">{{ $stat['total_fotos'] }}</td>
-                    <td class="text-center">{{ $stat['total_likes'] }}</td>
-                    <td class="text-center">{{ $stat['total_downloads'] }}</td>
+                    <td><strong>{{ $stat['nama'] }}</strong></td>
+                    <td class="text-center">{{ $stat['total_fotos'] }} foto</td>
+                    <td class="text-center"><strong style="color: #10b981;">{{ $stat['total_likes'] }}</strong></td>
+                    <td class="text-center"><strong style="color: #f59e0b;">{{ $stat['total_downloads'] }}</strong></td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="text-center">Tidak ada data kategori</td>
+                    <td colspan="5" class="text-center">Tidak ada data kategori pada periode ini</td>
                 </tr>
                 @endforelse
             </tbody>
-        </table>
-    </div>
-
-    <!-- Detail Foto dengan Like & Download -->
-    <div class="section page-break">
-        <div class="section-title">Detail Like & Download per Foto ({{ $period }})</div>
-        <table class="table">
-            <thead>
+            <tfoot>
                 <tr>
-                    <th>No</th>
-                    <th>Judul Foto</th>
-                    <th>Kategori</th>
-                    <th>Like</th>
-                    <th>Download</th>
-                    <th>Tanggal Upload</th>
+                    <td colspan="2" class="text-right">TOTAL KESELURUHAN:</td>
+                    <td class="text-center">{{ $totalPhotos }} foto</td>
+                    <td class="text-center">{{ $totalLikes }}</td>
+                    <td class="text-center">{{ $totalDownloads }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                @forelse($fotos as $index => $foto)
-                <tr>
-                    <td class="text-center">{{ $index + 1 }}</td>
-                    <td>{{ $foto->judul }}</td>
-                    <td>{{ $foto->kategori ? $foto->kategori->nama : '-' }}</td>
-                    <td class="text-center">{{ $foto->likes_count_period ?? 0 }}</td>
-                    <td class="text-center">{{ $foto->downloads_count_period ?? 0 }}</td>
-                    <td>{{ $foto->created_at->format('d/m/Y') }}</td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="text-center">Tidak ada foto pada periode ini</td>
-                </tr>
-                @endforelse
-            </tbody>
+            </tfoot>
         </table>
     </div>
 

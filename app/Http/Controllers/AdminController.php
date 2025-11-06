@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\Kategori;
 use App\Models\Galery;
 use App\Models\Foto;
+use App\Models\Agenda;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
@@ -135,14 +136,13 @@ class AdminController extends Controller
         // Data terbaru
         $recentPosts = Post::latest()->take(5)->get();
         $recentFotos = Foto::with('kategori')->latest()->take(6)->get();
-        // Treat posts under kategori "Agenda Sekolah" as agendas
-        $agendaKategori = Kategori::where('nama', 'Agenda Sekolah')->first();
-        $recentAgendas = $agendaKategori
-            ? Post::where('kategori_id', $agendaKategori->id)->latest()->take(5)->get()
-            : collect();
-        $totalAgendas = $agendaKategori
-            ? Post::where('kategori_id', $agendaKategori->id)->count()
-            : 0;
+        
+        // Agenda data - menggunakan model Agenda yang benar
+        $totalAgenda = Agenda::count();
+        $recentAgenda = Agenda::orderBy('scheduled_at', 'asc')
+            ->where('scheduled_at', '>=', now())
+            ->take(5)
+            ->get();
 
         // Statistik bulanan (foto yang diupload bulan ini)
         $fotosBulanIni = Foto::whereMonth('created_at', now()->month)
@@ -156,9 +156,9 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact(
             'totalPosts', 'totalKategoris', 'totalGaleries', 'totalFotos', 
-            'totalPetugas', 'totalAgendas',
+            'totalPetugas', 'totalAgenda',
             'kategorisAktif', 'kategorisNonaktif', 'fotoPerKategori',
-            'recentPosts', 'recentFotos', 'recentAgendas',
+            'recentPosts', 'recentFotos', 'recentAgenda',
             'fotosBulanIni', 'kategoriPopuler'
         ));
     }

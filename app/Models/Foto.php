@@ -116,9 +116,15 @@ class Foto extends Model
     
     /**
      * Get the like count for this foto
+     * Check if likes_count already loaded via withCount() to avoid additional queries
      */
-    public function getLikesCountAttribute()
+    public function getLikesCountAttribute($value)
     {
+        // If likes_count already exists in attributes (loaded via withCount), return it
+        if (array_key_exists('likes_count', $this->attributes)) {
+            return $this->attributes['likes_count'];
+        }
+        // Otherwise, count from relationship (fallback)
         return $this->likes()->count();
     }
 

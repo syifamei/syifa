@@ -17,6 +17,10 @@ use App\Http\Controllers\LikeController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DownloadController;
 
+Route::get('/test', function () {
+    return 'Laravel OK 💚';
+});
+
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

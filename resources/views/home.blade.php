@@ -825,16 +825,6 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="contact-item">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-fax text-primary me-2" style="width: 16px; font-size: 0.9rem;"></i>
-                                <div>
-                                    <span class="fw-bold" style="font-size: 0.85rem;">Fax</span><br>
-                                    <span class="text-muted" style="font-size: 0.8rem;">(0251) 123457</span>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

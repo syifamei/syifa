@@ -7,8 +7,8 @@
 /* Gaya Dasar */
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #f8f9fa;
-    color: #333;
+    background-color: #f5f7fa;
+    color: #3d4756;
 }
 
 /* Gallery Container */
@@ -46,11 +46,11 @@ body {
     width: 100%;
     max-width: 300px;
     padding: 12px 16px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #dde2e9;
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 500;
-    color: #374151;
+    color: #3d4756;
     background: white;
     cursor: pointer;
     transition: all 0.3s;
@@ -58,13 +58,13 @@ body {
 }
 
 .filter-dropdown:hover {
-    border-color: #3b82f6;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+    border-color: #93b5e1;
+    box-shadow: 0 2px 8px rgba(100, 140, 200, 0.12);
 }
 
 .filter-dropdown:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #7ba3d6;
+    box-shadow: 0 0 0 3px rgba(123, 163, 214, 0.08);
 }
 
 /* Gallery Grid - CSS Grid Biasa */
@@ -96,19 +96,21 @@ body {
 
 /* Gallery Card */
 .gallery-card {
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(100, 120, 150, 0.08);
     transition: all 0.3s ease;
     position: relative;
     display: flex;
     flex-direction: column;
+    border: 1px solid #eef1f5;
 }
 
 .gallery-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(100, 130, 180, 0.12);
+    border-color: #d9e2ec;
 }
 
 .gallery-card-image {
@@ -145,8 +147,8 @@ body {
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 600;
-    background: #3b82f6;
-    color: white;
+    background: #e3edf7;
+    color: #5b7fa6;
     margin-bottom: 12px;
 }
 
@@ -178,7 +180,7 @@ body {
     justify-content: space-around;
     padding-top: 14px;
     margin-top: auto;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #eef1f5;
 }
 
 .card-action-btn {
@@ -189,7 +191,7 @@ body {
     padding: 10px 20px;
     border: none;
     background: transparent;
-    color: #6b7280;
+    color: #7d8a9c;
     cursor: pointer;
     transition: all 0.2s ease;
     font-size: 0.875rem;
@@ -199,8 +201,8 @@ body {
 }
 
 .card-action-btn:hover {
-    color: #3b82f6;
-    background: rgba(59, 130, 246, 0.08);
+    color: #5b7fa6;
+    background: rgba(123, 163, 214, 0.08);
 }
 
 .card-action-btn.liked {
@@ -219,6 +221,12 @@ body {
 .card-action-btn span {
     font-weight: 500;
     font-size: 0.85rem;
+}
+
+/* Styling for like count - make it more visible */
+.card-action-btn .like-count {
+    font-weight: 600;
+    font-size: 0.875rem;
 }
 
 /* Notification Styles */
@@ -243,15 +251,21 @@ body {
 }
 
 .notification-success {
-    background: linear-gradient(135deg, #10b981, #059669);
+    background: #c7e6d8;
+    color: #2d6a4f;
+    box-shadow: 0 10px 25px rgba(45, 106, 79, 0.15);
 }
 
 .notification-error {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
+    background: #f5d2d2;
+    color: #b91c1c;
+    box-shadow: 0 10px 25px rgba(185, 28, 28, 0.15);
 }
 
 .notification-info {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: #d1e3f7;
+    color: #3d5a80;
+    box-shadow: 0 10px 25px rgba(61, 90, 128, 0.15);
 }
 
 /* Line Clamp Utility */
@@ -268,8 +282,8 @@ body {
     justify-content: space-around;
     align-items: center;
     padding: 10px 0;
-    border-top: 1px solid #eee;
-    background: #f9fafb;
+    border-top: 1px solid #eef1f5;
+    background: #fafbfc;
     margin-top: 10px;
 }
 
@@ -289,8 +303,8 @@ body {
 }
 
 .icon-btn:hover {
-    color: #2563eb;
-    background: rgba(37, 99, 235, 0.1);
+    color: #5b7fa6;
+    background: rgba(123, 163, 214, 0.08);
     transform: translateY(-2px);
 }
 
@@ -312,7 +326,7 @@ body {
 }
 
 .icon-btn:hover .icon-text {
-    color: #2563eb;
+    color: #5b7fa6;
 }
 
 .icon-btn.liked .icon-text {
@@ -359,7 +373,7 @@ body {
 
 .modal-image-container {
     flex: 2;
-    background: #f8f9fa;
+    background: #f5f7fa;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -434,16 +448,16 @@ body {
 .form-control {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid #dde2e9;
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.2s ease;
 }
 
 .form-control:focus {
-    border-color: #4dabf7;
+    border-color: #93b5e1;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.2);
+    box-shadow: 0 0 0 3px rgba(123, 163, 214, 0.12);
 }
 
 .btn {
@@ -463,12 +477,12 @@ body {
 }
 
 .btn-primary {
-    background: #4dabf7;
+    background: #7ba3d6;
     color: white;
 }
 
 .btn-primary:hover {
-    background: #339af0;
+    background: #6691c9;
 }
 
 .btn-block {
@@ -480,7 +494,7 @@ body {
 .comments-section {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #eef1f5;
 }
 
 .comments-list {
@@ -493,7 +507,7 @@ body {
     display: flex;
     margin-bottom: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #f1f3f5;
+    border-bottom: 1px solid #eef1f5;
 }
 
 .comment:last-child {
@@ -506,13 +520,13 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #e9ecef;
+    background: #e3edf7;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-right: 1rem;
     flex-shrink: 0;
-    color: #6c757d;
+    color: #7d8a9c;
     font-weight: bold;
 }
 
@@ -551,7 +565,7 @@ body {
 .comment-input {
     flex: 1;
     padding: 0.75rem 1rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid #dde2e9;
     border-radius: 8px 0 0 8px;
     font-size: 0.9rem;
     transition: border-color 0.2s ease;
@@ -559,11 +573,11 @@ body {
 
 .comment-input:focus {
     outline: none;
-    border-color: #4dabf7;
+    border-color: #93b5e1;
 }
 
 .comment-submit {
-    background: #4dabf7;
+    background: #7ba3d6;
     color: white;
     border: none;
     border-radius: 0 8px 8px 0;
@@ -573,7 +587,7 @@ body {
 }
 
 .comment-submit:hover {
-    background: #339af0;
+    background: #6691c9;
 }
 
 /* Empty State */
@@ -851,8 +865,12 @@ body {
                     
                     <!-- Action Buttons -->
                     <div class="card-actions">
-                        <!-- Like Button - Shows total likes from all users in database -->
-                        <button type="button" onclick="event.stopPropagation(); handleLike({{ $foto->id }}, this)" class="card-action-btn {{ $foto->is_liked ? 'liked' : '' }}" data-foto-id="{{ $foto->id }}">
+                        <!-- Like Button - Displays REAL likes count from database for ALL users (authenticated & guest) -->
+                        <button type="button" 
+                                onclick="event.stopPropagation(); handleLike({{ $foto->id }}, this)" 
+                                class="card-action-btn {{ $foto->is_liked ? 'liked' : '' }}" 
+                                data-foto-id="{{ $foto->id }}"
+                                title="Total {{ $foto->likes_count ?? 0 }} suka">
                             <i class="{{ $foto->is_liked ? 'fas' : 'far' }} fa-heart"></i>
                             <span class="like-count">{{ $foto->likes_count ?? 0 }}</span>
                         </button>

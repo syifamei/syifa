@@ -14,15 +14,19 @@ class GaleriController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
+        
+        // Query fotos with eager loading
         $query = Foto::with(['kategori'])
             ->withCount(['comments as comments_count' => function($query) {
                 $query->where('status', 'approved');
             }])
-            // Count total likes from database (real count from all users)
+            // IMPORTANT: Load REAL likes count from database
+            // This count is from ALL users and available to both authenticated & guest users
+            // Data is retrieved directly from foto_likes table
             ->withCount('likes as likes_count')
             ->where('status', 'Aktif')
             ->when($user, function($q) use ($user) {
-                // Load only current user's like status
+                // Load only current user's like status (to determine if they liked it)
                 $q->with(['likes' => function($query) use ($user) {
                     $query->where('user_id', $user->id);
                 }]);

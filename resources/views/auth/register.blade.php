@@ -43,11 +43,11 @@
         .register-container {
             background: rgba(255, 255, 255, 0.95);
             border: 1px solid rgba(0, 123, 255, 0.2);
-            border-radius: 20px;
+            border-radius: 24px;
             box-shadow: 0 15px 35px rgba(0, 123, 255, 0.1), 0 5px 15px rgba(0, 0, 0, 0.08);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            overflow: visible;
+            overflow: hidden;
             width: 100%;
             max-width: 420px;
             position: relative;
@@ -61,6 +61,7 @@
             text-align: center;
             background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
             position: relative;
+            border-radius: 24px 24px 0 0;
         }
 
         .register-icon {
@@ -113,7 +114,7 @@
             width: 100%;
             background: #f8f9fa;
             border: 2px solid #e9ecef;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 9px 40px 9px 40px;
             height: 42px;
             color: #2c3e50;
@@ -153,7 +154,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
             padding: 4px;
-            border-radius: 4px;
+            border-radius: 6px;
             z-index: 10;
             font-size: 16px;
         }
@@ -168,7 +169,7 @@
             width: 100%;
             background: linear-gradient(135deg, #007bff, #0056b3);
             border: none;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 10px;
             font-weight: 600;
             color: white;
@@ -202,6 +203,7 @@
             color: #6b7280;
             font-size: 0.85rem;
             background: white;
+            border-radius: 0 0 24px 24px;
         }
 
         .register-footer a {
@@ -219,7 +221,7 @@
             background: #fef2f2;
             color: #dc2626;
             padding: 0.75rem;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 1rem;
             border: 1px solid #fecaca;
             font-size: 0.875rem;
@@ -229,7 +231,7 @@
             background: #f0fdf4;
             color: #16a34a;
             padding: 0.75rem;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 1rem;
             border: 1px solid #bbf7d0;
             font-size: 0.875rem;
@@ -359,7 +361,6 @@
             }
             .register-container {
                 max-width: 100%;
-                border-radius: 16px;
             }
             .register-form {
                 padding: 15px;
@@ -476,7 +477,7 @@
 
                 <div class="form-group">
                     <label for="captcha" class="form-label">Verifikasi</label>
-                    <div style="padding: 8px; background: #f8f9fa; border: 2px dashed #e9ecef; border-radius: 10px; text-align: center; margin-bottom: 6px;">
+                    <div style="padding: 8px; background: #f8f9fa; border: 2px dashed #e9ecef; border-radius: 12px; text-align: center; margin-bottom: 6px;">
                         <h3 style="margin: 0; font-size: 1.2rem; color: #2c3e50; font-weight: 600;">
                             {{ App\Http\Controllers\CaptchaController::generateMathQuestion() }}
                         </h3>
