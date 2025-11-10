@@ -18,8 +18,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Admin Responsive CSS -->
-    <link href="{{ asset('css/admin-responsive.css') }}" rel="stylesheet">
+    <!-- Admin Responsive CSS OVERRIDE - LOAD TERAKHIR -->
+    <link href="{{ asset('admin-responsive.css') }}" rel="stylesheet">
     
     <style>
         :root {
@@ -288,8 +288,10 @@
         
         @media (max-width: 767.98px) {
             .main-content {
-                margin-left: var(--sidebar-width);
-                padding: 1.5rem;
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 4rem 1rem 1.5rem 1rem;
                 transition: all 0.3s ease;
                 min-height: 100vh;
                 position: relative;
@@ -462,10 +464,10 @@
             }
 
             .main-content {
-                margin-left: 0;
-                width: 100%;
-                max-width: 100%;
-                padding: 15px 15px 15px 15px;
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 4rem 15px 15px 15px;
             }
 
 
@@ -508,10 +510,10 @@
             }
 
             .main-content {
-                margin-left: 0;
-                width: 100%;
-                max-width: 100%;
-                padding: 12px 12px 12px 12px;
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 3.5rem 12px 12px 12px;
             }
 
 
@@ -567,10 +569,10 @@
             }
 
             .main-content {
-                margin-left: 0;
-                width: 100%;
-                max-width: 100%;
-                padding: 10px 10px 10px 10px;
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 3.5rem 10px 10px 10px;
             }
 
 
@@ -937,30 +939,56 @@
     <script>
         // Mobile Sidebar Toggle
         document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Sidebar toggle initialized');
+            
             const sidebarToggle = document.getElementById('sidebarToggle');
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
             const sidebarClose = document.getElementById('sidebarClose');
             
-            // Function to close sidebar
-            function closeSidebar() {
+            console.log('📱 Elements found:', {
+                toggle: !!sidebarToggle,
+                sidebar: !!sidebar,
+                overlay: !!overlay,
+                close: !!sidebarClose
+            });
+            
+            // Ensure sidebar is hidden on mobile initially
+            if (window.innerWidth <= 767.98 && sidebar) {
                 sidebar.classList.remove('show');
                 overlay.classList.remove('show');
+                console.log('✅ Sidebar hidden on mobile load');
+            }
+            
+            // Function to close sidebar
+            function closeSidebar() {
+                console.log('🔒 Closing sidebar');
+                if (sidebar) sidebar.classList.remove('show');
+                if (overlay) overlay.classList.remove('show');
                 document.body.style.overflow = '';
             }
             
             // Function to open sidebar
             function openSidebar() {
-                sidebar.classList.add('show');
-                overlay.classList.add('show');
+                console.log('🔓 Opening sidebar');
+                if (sidebar) sidebar.classList.add('show');
+                if (overlay) overlay.classList.add('show');
                 document.body.style.overflow = 'hidden';
             }
             
             if (sidebarToggle && sidebar && overlay) {
+                console.log('✅ Event listeners will be attached');
+                
                 // Toggle sidebar when clicking hamburger button
                 sidebarToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
                     e.stopPropagation();
-                    if (sidebar.classList.contains('show')) {
+                    console.log('🍔 Hamburger clicked!');
+                    
+                    const isOpen = sidebar.classList.contains('show');
+                    console.log('Current state - isOpen:', isOpen);
+                    
+                    if (isOpen) {
                         closeSidebar();
                     } else {
                         openSidebar();
@@ -970,13 +998,17 @@
                 // Close sidebar when clicking close button
                 if (sidebarClose) {
                     sidebarClose.addEventListener('click', function(e) {
+                        e.preventDefault();
                         e.stopPropagation();
+                        console.log('❌ Close button clicked');
                         closeSidebar();
                     });
                 }
                 
                 // Close sidebar when clicking overlay
-                overlay.addEventListener('click', function() {
+                overlay.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('⬛ Overlay clicked');
                     closeSidebar();
                 });
                 
@@ -991,9 +1023,11 @@
                 
                 // Close sidebar when clicking nav link on mobile
                 const navLinks = sidebar.querySelectorAll('.nav-link');
+                console.log('📝 Found', navLinks.length, 'nav links');
                 navLinks.forEach(function(link) {
                     link.addEventListener('click', function() {
                         if (window.innerWidth <= 767.98) {
+                            console.log('🔗 Nav link clicked, closing sidebar');
                             closeSidebar();
                         }
                     });
@@ -1002,6 +1036,7 @@
                 // Close sidebar when window is resized to desktop
                 window.addEventListener('resize', function() {
                     if (window.innerWidth > 767.98) {
+                        console.log('🖥️ Resized to desktop, closing sidebar');
                         closeSidebar();
                     }
                 });
@@ -1009,6 +1044,12 @@
                 // Prevent sidebar from closing when clicking inside it
                 sidebar.addEventListener('click', function(e) {
                     e.stopPropagation();
+                });
+            } else {
+                console.error('❌ Missing elements:', {
+                    toggle: !sidebarToggle,
+                    sidebar: !sidebar,
+                    overlay: !overlay
                 });
             }
         });

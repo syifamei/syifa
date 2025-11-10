@@ -238,85 +238,45 @@
 <body>
     <!-- Header -->
     <div class="header">
-        <h1>
-            @if(!empty($kategori))
-                Laporan Galeri – Kategori {{ $kategori }}
-            @else
-                Laporan Galeri Berdasarkan Kategori
-            @endif
-        </h1>
+        <h1>LAPORAN LIKE & DOWNLOAD GALERI</h1>
         <p><strong>SMKN 4 BOGOR</strong></p>
-        <p>Laporan Like & Download per Kategori Galeri</p>
+        <p>Laporan Berdasarkan Kategori Galeri</p>
         <p>Dibuat pada: {{ $generatedAt }}</p>
-        <p>Periode: {{ $period }}</p>
+        <p>Periode: <strong>{{ $period }}</strong></p>
     </div>
 
     <!-- Statistics Overview -->
     <div class="section">
-        <div class="section-title">Ringkasan Statistik</div>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-number">{{ $totalUsers }}</div>
-                <div class="stat-label">Total User</div>
-            </div>
+        <div class="section-title">Ringkasan Statistik Keseluruhan</div>
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
             <div class="stat-card">
                 <div class="stat-number">{{ $totalPhotos }}</div>
                 <div class="stat-label">Total Foto</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">{{ $totalLikes }}</div>
+            <div class="stat-card" style="background: #dcfce7; border-color: #86efac;">
+                <div class="stat-number" style="color: #10b981;">{{ $totalLikes }}</div>
                 <div class="stat-label">Total Like</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">{{ $totalDownloads }}</div>
+            <div class="stat-card" style="background: #fef3c7; border-color: #fde68a;">
+                <div class="stat-number" style="color: #f59e0b;">{{ $totalDownloads }}</div>
                 <div class="stat-label">Total Download</div>
             </div>
         </div>
     </div>
 
-    <!-- Daftar User Terdaftar -->
-    <div class="section">
-        <div class="section-title">Daftar User yang Sudah Register/Login ({{ $period }})</div>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Username</th>
-                    <th>Nama Lengkap</th>
-                    <th>Email</th>
-                    <th>Tanggal Daftar</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($users as $index => $user)
-                <tr>
-                    <td class="text-center">{{ $index + 1 }}</td>
-                    <td>{{ $user->username ?? $user->name }}</td>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="5" class="text-center">Tidak ada user pada periode ini</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-
     <!-- Laporan Utama: Statistik per Kategori -->
     <div class="section">
-        <div class="section-title">📊 Laporan Like & Download Berdasarkan Kategori</div>
-        <p style="margin-bottom: 15px; font-style: italic; color: #4a5568;">
-            Laporan ini menampilkan total jumlah like dan download yang dikelompokkan berdasarkan kategori galeri untuk periode: <strong>{{ $period }}</strong>
+        <div class="section-title">Detail Like & Download per Kategori</div>
+        <p style="margin-bottom: 15px; font-style: italic; color: #4a5568; padding: 10px 12px; background: #dbeafe; border-left: 3px solid #3b82f6; border-radius: 4px;">
+            <strong>Informasi:</strong> Laporan ini menampilkan total jumlah like dan download yang dikelompokkan berdasarkan kategori galeri untuk periode <strong>{{ $period }}</strong>. Data ini dapat digunakan untuk menganalisis kategori mana yang paling populer di kalangan pengguna.
         </p>
+        
         <table class="table">
             <thead>
                 <tr>
                     <th width="8%" class="text-center">No</th>
-                    <th width="35%">Kategori</th>
-                    <th width="19%" class="text-center">Total Foto</th>
+                    <th width="35%">Nama Kategori</th>
+                    <th width="19%" class="text-center">Jumlah Foto</th>
                     <th width="19%" class="text-center">Total Like</th>
                     <th width="19%" class="text-center">Total Download</th>
                 </tr>
@@ -326,26 +286,62 @@
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
                     <td><strong>{{ $stat['nama'] }}</strong></td>
-                    <td class="text-center">{{ $stat['total_fotos'] }} foto</td>
-                    <td class="text-center"><strong style="color: #10b981;">{{ $stat['total_likes'] }}</strong></td>
-                    <td class="text-center"><strong style="color: #f59e0b;">{{ $stat['total_downloads'] }}</strong></td>
+                    <td class="text-center">
+                        <span class="badge badge-info">{{ $stat['total_fotos'] }}</span>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge badge-success">{{ $stat['total_likes'] }}</span>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge badge-warning">{{ $stat['total_downloads'] }}</span>
+                    </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="text-center">Tidak ada data kategori pada periode ini</td>
+                    <td colspan="5" class="text-center" style="padding: 30px;">
+                        <em style="color: #9ca3af;">Tidak ada data kategori pada periode ini</em>
+                    </td>
                 </tr>
                 @endforelse
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="2" class="text-right">TOTAL KESELURUHAN:</td>
-                    <td class="text-center">{{ $totalPhotos }} foto</td>
-                    <td class="text-center">{{ $totalLikes }}</td>
-                    <td class="text-center">{{ $totalDownloads }}</td>
+                    <td colspan="2" class="text-right"><strong>TOTAL KESELURUHAN:</strong></td>
+                    <td class="text-center"><strong>{{ $totalPhotos }} foto</strong></td>
+                    <td class="text-center"><strong style="color: #10b981;">{{ $totalLikes }}</strong></td>
+                    <td class="text-center"><strong style="color: #f59e0b;">{{ $totalDownloads }}</strong></td>
                 </tr>
             </tfoot>
         </table>
     </div>
+
+    <!-- Analisis Kategori Terpopuler -->
+    @if($kategoriStats->count() > 0)
+    <div class="section">
+        <div class="section-title">Kategori Terpopuler</div>
+        @php
+            $mostLiked = $kategoriStats->sortByDesc('total_likes')->first();
+            $mostDownloaded = $kategoriStats->sortByDesc('total_downloads')->first();
+        @endphp
+        
+        <table class="table" style="margin-bottom: 0;">
+            <tbody>
+                <tr>
+                    <td style="width: 50%; padding: 12px;">
+                        <strong style="color: #10b981; font-size: 10px;">Paling Banyak Disukai:</strong><br>
+                        <span style="font-size: 11px; font-weight: 700; color: #1a2b6b;">{{ $mostLiked['nama'] }}</span><br>
+                        <span style="font-size: 9px; color: #666;">{{ $mostLiked['total_likes'] }} likes dari {{ $mostLiked['total_fotos'] }} foto</span>
+                    </td>
+                    <td style="width: 50%; padding: 12px;">
+                        <strong style="color: #f59e0b; font-size: 10px;">Paling Banyak Diunduh:</strong><br>
+                        <span style="font-size: 11px; font-weight: 700; color: #1a2b6b;">{{ $mostDownloaded['nama'] }}</span><br>
+                        <span style="font-size: 9px; color: #666;">{{ $mostDownloaded['total_downloads'] }} downloads dari {{ $mostDownloaded['total_fotos'] }} foto</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    @endif
 
     <!-- Footer -->
     <div class="footer">

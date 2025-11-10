@@ -14,7 +14,7 @@
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div class="welcome-text">
-                    <h1 class="welcome-title">Selamat Datang, {{ Session::get('admin_username') }}! 👋</h1>
+                    <h1 class="welcome-title">Selamat Datang, {{ Session::get('admin_username') }}! </h1>
                     <p class="welcome-subtitle">Kelola konten website SMKN 4 BOGOR dengan mudah dan efisien</p>
                 </div>
             </div>
@@ -234,7 +234,6 @@
         align-items: center;
         gap: 1rem;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: 1px solid rgba(0, 0, 0, 0.06);
         position: relative;
         overflow: hidden;
@@ -247,18 +246,8 @@
         left: 0;
         width: 4px;
         height: 100%;
-        transition: width 0.3s ease;
     }
     
-    .stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-    
-    .stat-card:hover::before {
-        width: 100%;
-        opacity: 0.05;
-    }
     
     .stat-blue::before {
         background: linear-gradient(135deg, #0d6efd, #0b5ed7);
@@ -377,13 +366,10 @@
         font-size: 0.8rem;
         font-weight: 600;
         text-decoration: none;
-        transition: all 0.3s ease;
     }
     
     .btn-manage:hover {
         background: #0b5ed7;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
         color: white;
     }
     
@@ -402,12 +388,6 @@
         background: #f8f9fa;
         border-radius: 10px;
         overflow: hidden;
-        transition: all 0.3s ease;
-    }
-    
-    .gallery-item:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
     }
     
     .gallery-image {
@@ -479,12 +459,10 @@
         padding: 0.75rem;
         background: #f8f9fa;
         border-radius: 10px;
-        transition: all 0.2s ease;
     }
     
     .agenda-item:hover {
         background: #e9ecef;
-        transform: translateX(4px);
     }
     
     .agenda-icon {
@@ -554,13 +532,10 @@
         font-size: 0.85rem;
         font-weight: 600;
         text-decoration: none;
-        transition: all 0.3s ease;
     }
     
     .btn-add:hover {
         background: #0b5ed7;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
         color: white;
     }
     

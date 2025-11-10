@@ -184,13 +184,7 @@
         border: none;
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(26, 43, 107, 0.08);
-        transition: all 0.3s ease;
         overflow: hidden;
-    }
-    
-    .card:hover {
-        box-shadow: 0 4px 12px rgba(26, 43, 107, 0.12);
-        transform: translateY(-1px);
     }
     
     /* Enhanced Card Headers */
@@ -218,13 +212,7 @@
     .col-md-3 .card {
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        transition: all 0.3s ease;
         border: none;
-    }
-    
-    .col-md-3 .card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
     
     .col-md-3 .card.bg-primary {
@@ -287,7 +275,6 @@
     }
     
     .table tbody tr {
-        transition: all 0.2s ease;
         border-bottom: 1px solid #e5e7eb;
     }
     
