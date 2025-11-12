@@ -8,7 +8,7 @@
         <div>
             <h2 class="mb-0">
                 <i class="fas fa-users me-2 text-primary"></i>
-                Manajemen Petugas
+                Kelola Petugas
             </h2>
             <p class="text-muted mb-0">Kelola data petugas admin</p>
         </div>

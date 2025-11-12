@@ -39,7 +39,7 @@
             <!-- Informasi List -->
             <div class="info-list-container">
                                 @forelse($informasis as $index => $informasi)
-                <div class="info-list-item" data-id="{{ $informasi->id }}">
+                <div class="info-list-item" data-id="{{ $informasi->id }}" data-status="{{ $informasi->status ?? 'Aktif' }}">
                     <div class="info-item-content">
                         <div class="info-item-header">
                             <div class="info-item-number">{{ $index + 1 }}</div>
@@ -50,6 +50,9 @@
                             </div>
                             @endif
                             <div class="info-item-title">{{ $informasi->judul }}</div>
+                            <span class="badge {{ $informasi->status === 'Aktif' ? 'bg-success' : 'bg-secondary' }} ms-2">
+                                {{ $informasi->status ?? 'Aktif' }}
+                            </span>
                         </div>
                         <div class="info-item-description">{{ $informasi->deskripsi }}</div>
                                         </div>
@@ -109,8 +112,18 @@
             </div>
             <div class="modal-body">
                 <div class="view-content">
-                    <h6 id="viewTitle" class="view-title"></h6>
-                    <p id="viewDescription" class="view-description"></p>
+                    <div class="mb-3">
+                        <label class="fw-bold text-muted small">JUDUL</label>
+                        <h6 id="viewTitle" class="view-title"></h6>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold text-muted small">DESKRIPSI</label>
+                        <p id="viewDescription" class="view-description"></p>
+                    </div>
+                    <div class="mb-0">
+                        <label class="fw-bold text-muted small">STATUS</label>
+                        <div id="viewStatus"></div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -142,6 +155,13 @@
                     <div class="mb-3">
                         <label for="editDeskripsi" class="form-label">Deskripsi <span class="text-danger">*</span></label>
                         <textarea class="form-control" id="editDeskripsi" name="deskripsi" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editStatus" class="form-label">Status <span class="text-danger">*</span></label>
+                        <select class="form-select" id="editStatus" name="status" required>
+                            <option value="Aktif">Aktif</option>
+                            <option value="Nonaktif">Nonaktif</option>
+                        </select>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -410,24 +430,66 @@
         margin-bottom: 1.5rem;
     }
 
-    /* Modal Styling */
+    /* Modal Styling - No Dark Backdrop */
+    .modal-backdrop {
+        display: none !important;
+    }
+    
+    .modal-backdrop.show {
+        display: none !important;
+    }
+    
+    .modal.fade .modal-dialog {
+        transition: transform 0.3s ease-out;
+    }
+    
+    .modal.show .modal-dialog {
+        transform: none;
+    }
+    
+    .modal {
+        z-index: 1050 !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    
+    .modal-dialog {
+        z-index: 1051 !important;
+        margin: 1.75rem auto;
+    }
+    
     .modal-content {
-        border-radius: 8px;
-        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        border: 2px solid #dee2e6;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        background: #ffffff !important;
     }
 
-    .modal-header, .modal-footer { background: linear-gradient(180deg, #f9fbfd, #f2f5fa); }
+    .modal-header, .modal-footer { 
+        background: linear-gradient(180deg, #f9fbfd, #f2f5fa); 
+    }
 
     .modal-header {
         background: #f8f9fa;
         border-bottom: 1px solid #e9ecef;
-        border-radius: 8px 8px 0 0;
+        border-radius: 12px 12px 0 0;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .modal-title {
+        font-weight: 600;
+        color: #212529;
     }
 
     .modal-footer {
         background: #f8f9fa;
         border-top: 1px solid #e9ecef;
-        border-radius: 0 0 8px 8px;
+        border-radius: 0 0 12px 12px;
+        padding: 1rem 1.5rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+        background: #ffffff;
     }
 
     .view-content { padding: 1rem 0; }
@@ -444,6 +506,12 @@
         font-size: 0.95rem;
         line-height: 1.5;
         margin: 0;
+    }
+    
+    #viewStatus .badge {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
     }
 
     /* Form Styling */
@@ -502,9 +570,18 @@ async function viewInformasi(id) {
         if (card) {
             const titleEl = card.querySelector('.info-item-title');
             const descEl = card.querySelector('.info-item-description');
+            const status = card.getAttribute('data-status') || 'Aktif';
+            
             if (titleEl && descEl) {
                 document.getElementById('viewTitle').textContent = titleEl.textContent;
                 document.getElementById('viewDescription').textContent = descEl.textContent;
+                
+                // Display status with badge
+                const statusBadge = status === 'Aktif' 
+                    ? `<span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Aktif</span>` 
+                    : `<span class="badge bg-secondary"><i class="fas fa-times-circle me-1"></i>Nonaktif</span>`;
+                document.getElementById('viewStatus').innerHTML = statusBadge;
+                
                 new bootstrap.Modal(document.getElementById('viewModal')).show();
                 return;
             }
@@ -543,8 +620,20 @@ async function viewInformasi(id) {
         console.log('Response data:', data);
         
         if (data.success) {
+            console.log('Status dari API:', data.data.status);
+            
             document.getElementById('viewTitle').textContent = data.data.judul;
             document.getElementById('viewDescription').textContent = data.data.deskripsi;
+            
+            // Display status with badge (default to Aktif if empty)
+            const status = data.data.status || 'Aktif';
+            const statusBadge = status === 'Aktif' 
+                ? `<span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Aktif</span>` 
+                : `<span class="badge bg-secondary"><i class="fas fa-times-circle me-1"></i>Nonaktif</span>`;
+            document.getElementById('viewStatus').innerHTML = statusBadge;
+            
+            console.log('Status badge HTML:', statusBadge);
+            
             new bootstrap.Modal(document.getElementById('viewModal')).show();
         } else {
             alert('Gagal memuat data informasi: ' + (data.message || 'Unknown error'));
@@ -566,9 +655,12 @@ async function editInformasi(id) {
         if (card) {
             const titleEl = card.querySelector('.info-item-title');
             const descEl = card.querySelector('.info-item-description');
+            const status = card.getAttribute('data-status') || 'Aktif';
+            
             if (titleEl && descEl) {
                 document.getElementById('editJudul').value = titleEl.textContent;
                 document.getElementById('editDeskripsi').value = descEl.textContent;
+                document.getElementById('editStatus').value = status;
                 new bootstrap.Modal(document.getElementById('editModal')).show();
                 return;
             }
@@ -609,6 +701,7 @@ async function editInformasi(id) {
         if (data.success) {
             document.getElementById('editJudul').value = data.data.judul;
             document.getElementById('editDeskripsi').value = data.data.deskripsi;
+            document.getElementById('editStatus').value = data.data.status || 'Aktif';
             new bootstrap.Modal(document.getElementById('editModal')).show();
         } else {
             alert('Gagal memuat data informasi: ' + (data.message || 'Unknown error'));
@@ -676,6 +769,13 @@ document.addEventListener('DOMContentLoaded', function() {
             try {
                 console.log('Updating informasi with ID:', currentEditId);
                 
+                // Log form data for debugging
+                for (let pair of formData.entries()) {
+                    console.log(pair[0] + ': ' + pair[1]);
+                }
+                
+                formData.append('_method', 'PUT');
+                
                 const response = await fetch(`/admin/informasi/${currentEditId}`, {
                     method: 'POST',
                     headers: {
@@ -683,10 +783,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
                     },
-                    body: (() => {
-                        formData.append('_method', 'PUT');
-                        return formData;
-                    })()
+                    body: formData
                 });
                 
                 console.log('Update response status:', response.status);
@@ -698,7 +795,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 if (response.status === 422) {
                     const data = await response.json();
-                    alert('Data tidak valid: ' + (data.message || 'Silakan periksa kembali form Anda.'));
+                    let errorMsg = 'Data tidak valid:\n';
+                    if (data.errors) {
+                        // Display all validation errors
+                        Object.keys(data.errors).forEach(key => {
+                            errorMsg += '- ' + data.errors[key].join(', ') + '\n';
+                        });
+                    } else {
+                        errorMsg += (data.message || 'Silakan periksa kembali form Anda.');
+                    }
+                    alert(errorMsg);
                     return;
                 }
                 

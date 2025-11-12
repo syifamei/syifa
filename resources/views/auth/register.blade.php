@@ -20,25 +20,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(1200px 600px at 10% 10%, rgba(93, 224, 230, 0.35), transparent 60%),
-                        radial-gradient(900px 500px at 90% 20%, rgba(125, 227, 225, 0.45), transparent 55%),
-                        linear-gradient(135deg, #f6ffff 0%, #eaf9ff 100%);
+            background: #f5f5f5;
             position: relative;
             padding: 20px 10px;
             overflow-y: auto;
             overflow-x: hidden;
         }
 
-        .bg-orb {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(40px);
-            opacity: .6;
-            pointer-events: none;
-        }
-        .orb-1 { width: 260px; height: 260px; background: #7de3e1; top: 8%; left: 12%; }
-        .orb-2 { width: 320px; height: 320px; background: #5de0e6; bottom: 6%; right: 10%; }
-        .orb-3 { width: 180px; height: 180px; background: #ffffff; bottom: 18%; left: 8%; opacity: .35; }
 
         .register-container {
             background: rgba(255, 255, 255, 0.95);
@@ -394,10 +382,6 @@
     </style>
 </head>
 <body>
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
-
     <div class="register-container">
         <a href="{{ route('galeri') }}" class="back-link">
             <i class="fas fa-arrow-left"></i>

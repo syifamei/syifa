@@ -124,11 +124,15 @@ class AdminController extends Controller
         $totalGaleries = Galery::count();
         $totalFotos = Foto::count();
         $totalPetugas = Petugas::count();
-        // $totalInformasi = \App\Models\Informasi::count(); // DISABLED
+        $totalInformasi = \App\Models\Informasi::count();
 
         // Statistik kategori
         $kategorisAktif = Kategori::where('status', 'Aktif')->count();
         $kategorisNonaktif = Kategori::where('status', 'Nonaktif')->count();
+        
+        // Statistik agenda dan informasi
+        $agendaAktif = Agenda::where('status', 'Aktif')->count();
+        $informasiAktif = \App\Models\Informasi::where('status', 'Aktif')->count();
 
         // Statistik foto per kategori
         $fotoPerKategori = Kategori::withCount('fotos')->orderBy('fotos_count', 'desc')->take(5)->get();
@@ -141,6 +145,11 @@ class AdminController extends Controller
         $totalAgenda = Agenda::count();
         $recentAgenda = Agenda::orderBy('scheduled_at', 'asc')
             ->where('scheduled_at', '>=', now())
+            ->take(5)
+            ->get();
+            
+        // Informasi data terbaru
+        $recentInformasi = \App\Models\Informasi::orderBy('tanggal_posting', 'desc')
             ->take(5)
             ->get();
 
@@ -156,10 +165,10 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact(
             'totalPosts', 'totalKategoris', 'totalGaleries', 'totalFotos', 
-            'totalPetugas', 'totalAgenda',
+            'totalPetugas', 'totalAgenda', 'totalInformasi',
             'kategorisAktif', 'kategorisNonaktif', 'fotoPerKategori',
-            'recentPosts', 'recentFotos', 'recentAgenda',
-            'fotosBulanIni', 'kategoriPopuler'
+            'recentPosts', 'recentFotos', 'recentAgenda', 'recentInformasi',
+            'fotosBulanIni', 'kategoriPopuler', 'agendaAktif', 'informasiAktif'
         ));
     }
 

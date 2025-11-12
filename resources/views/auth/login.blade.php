@@ -20,24 +20,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(1200px 600px at 10% 10%, rgba(93, 224, 230, 0.35), transparent 60%),
-                        radial-gradient(900px 500px at 90% 20%, rgba(125, 227, 225, 0.45), transparent 55%),
-                        linear-gradient(135deg, #f6ffff 0%, #eaf9ff 100%);
+            background: #f5f5f5;
             position: relative;
             padding: 20px;
             overflow: hidden;
         }
 
-        .bg-orb {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(40px);
-            opacity: .6;
-            pointer-events: none;
-        }
-        .orb-1 { width: 260px; height: 260px; background: #7de3e1; top: 8%; left: 12%; }
-        .orb-2 { width: 320px; height: 320px; background: #5de0e6; bottom: 6%; right: 10%; }
-        .orb-3 { width: 180px; height: 180px; background: #ffffff; bottom: 18%; left: 8%; opacity: .35; }
 
         .login-container {
             background: rgba(255, 255, 255, 0.95);
@@ -221,6 +209,12 @@
             border: 1px solid #fecaca;
             font-size: 0.875rem;
         }
+        
+        .error-message a:hover {
+            background: #b91c1c !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+        }
 
         .success-message {
             background: #f0fdf4;
@@ -288,10 +282,6 @@
     </style>
 </head>
 <body>
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
-
     <div class="login-container">
         <a href="{{ route('galeri') }}" class="back-link">
             <i class="fas fa-arrow-left"></i>
@@ -308,9 +298,26 @@
         <div class="login-form">
             @if ($errors->any())
                 <div class="error-message">
-                    @foreach ($errors->all() as $error)
-                        {{ $error }}
-                    @endforeach
+                    <div style="display: flex; align-items: flex-start; gap: 8px;">
+                        <i class="fas fa-exclamation-circle" style="margin-top: 2px;"></i>
+                        <div style="flex: 1;">
+                            @foreach ($errors->all() as $error)
+                                <p style="margin: 0 0 8px 0;">{{ $error }}</p>
+                            @endforeach
+                            
+                            @if(session('show_register'))
+                                {{-- Email tidak ditemukan - tampilkan tombol daftar --}}
+                                <a href="{{ route('register') }}" style="display: inline-block; margin-top: 8px; padding: 6px 12px; background: #dc2626; color: white; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;">
+                                    <i class="fas fa-user-plus"></i> Daftar Sekarang
+                                </a>
+                            @elseif(session('wrong_password'))
+                                {{-- Password salah - tampilkan tombol daftar ulang --}}
+                                <a href="{{ route('register') }}" style="display: inline-block; margin-top: 8px; padding: 6px 10px; background: #dc2626; color: white; text-decoration: none; border-radius: 6px; font-size: 0.8rem; font-weight: 600; transition: all 0.2s;">
+                                    <i class="fas fa-user-plus"></i> Daftar Ulang
+                                </a>
+                            @endif
+                        </div>
+                    </div>
                 </div>
             @endif
 

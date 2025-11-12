@@ -150,7 +150,7 @@ class FotoController extends Controller
         $validator = Validator::make($requestData, [
             'judul' => 'required|string|max:255',
             'kategori_id' => 'required|exists:kategori,id',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif',
         ], [
             'judul.required' => 'Judul foto wajib diisi',
             'judul.max' => 'Judul foto maksimal 255 karakter',
@@ -158,7 +158,6 @@ class FotoController extends Controller
             'kategori_id.exists' => 'Kategori yang dipilih tidak valid',
             'foto.image' => 'File harus berupa gambar',
             'foto.mimes' => 'Format gambar harus jpeg, png, jpg, atau gif',
-            'foto.max' => 'Ukuran file maksimal 5MB',
         ]);
 
         if ($validator->fails()) {

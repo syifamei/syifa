@@ -20,7 +20,9 @@ class InformasiController extends Controller
 
     public function publicIndex()
     {
-        $informasis = Informasi::orderBy('tanggal_posting', 'desc')
+        $informasis = Informasi::with('admin')
+            ->where('status', 'Aktif')
+            ->orderBy('tanggal_posting', 'desc')
             ->paginate(12);
 
         return view('informasi.index', compact('informasis'));
@@ -67,8 +69,32 @@ class InformasiController extends Controller
     {
         try {
             $informasi = Informasi::findOrFail($id);
+            
+            // Check if it's an AJAX request
+            if (request()->wantsJson() || request()->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'data' => [
+                        'id' => $informasi->id,
+                        'judul' => $informasi->judul,
+                        'deskripsi' => $informasi->deskripsi,
+                        'konten' => $informasi->konten,
+                        'gambar' => $informasi->gambar,
+                        'status' => $informasi->status,
+                        'tanggal_posting' => $informasi->tanggal_posting
+                    ]
+                ]);
+            }
+            
             return view('admin.informasi.show', compact('informasi'));
         } catch (\Exception $e) {
+            if (request()->wantsJson() || request()->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Informasi tidak ditemukan!'
+                ], 404);
+            }
+            
             return redirect()->route('admin.informasi.index')
                 ->with('error', 'Informasi tidak ditemukan!');
         }
@@ -99,14 +125,16 @@ class InformasiController extends Controller
             $validator = \Validator::make($request->all(), [
                 'judul' => 'required|string|max:255',
                 'deskripsi' => 'required|string|max:500',
-                'konten' => 'required|string',
+                'konten' => 'nullable|string',
+                'status' => 'required|in:Aktif,Nonaktif',
                 'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
             ], [
                 'judul.required' => 'Judul informasi harus diisi',
                 'judul.max' => 'Judul maksimal 255 karakter',
                 'deskripsi.required' => 'Deskripsi singkat harus diisi',
                 'deskripsi.max' => 'Deskripsi maksimal 500 karakter',
-                'konten.required' => 'Konten informasi harus diisi',
+                'status.required' => 'Status harus dipilih',
+                'status.in' => 'Status harus Aktif atau Nonaktif',
                 'gambar.image' => 'File harus berupa gambar',
                 'gambar.mimes' => 'Format gambar yang didukung: jpeg, png, jpg, gif',
                 'gambar.max' => 'Ukuran gambar maksimal 2MB'
@@ -127,7 +155,8 @@ class InformasiController extends Controller
             $data = [
                 'judul' => $request->judul,
                 'deskripsi' => $request->deskripsi,
-                'konten' => $request->konten,
+                'konten' => $request->konten ?? $request->deskripsi, // Use deskripsi if konten is empty
+                'status' => $request->status,
                 'admin_id' => auth()->id() ?? 1
             ];
 

@@ -12,15 +12,15 @@ class CaptchaController extends Controller
      */
     public static function generateMathQuestion()
     {
-        // Generate two random numbers from 1 to 10 only (easy multiplication)
+        // Generate two random numbers from 1 to 10 only (easy addition)
         $num1 = rand(1, 10);
         $num2 = rand(1, 10);
         
-        // Only multiplication operator
-        $operator = '×';
+        // Only addition operator
+        $operator = '+';
         
         // Calculate answer
-        $answer = $num1 * $num2;
+        $answer = $num1 + $num2;
         
         // Create question
         $question = $num1 . ' ' . $operator . ' ' . $num2 . ' = ?';

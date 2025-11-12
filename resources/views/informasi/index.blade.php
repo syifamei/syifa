@@ -2,159 +2,244 @@
 
 @section('title', 'Informasi Sekolah - SMKN 4 BOGOR')
 
+@section('content')
+<div class="container py-5">
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">Informasi Sekolah</h1>
+        <p class="page-subtitle">Informasi terbaru dan penting seputar kegiatan sekolah SMKN 4 Bogor</p>
+    </div>
+
+    @if($informasis->count() > 0)
+        <div class="row g-4">
+            @foreach($informasis as $informasi)
+            <div class="col-md-6 col-lg-4">
+                <div class="informasi-card h-100">
+                    <div class="card-header-custom">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="header-content">
+                            <h5 class="informasi-title">{{ $informasi->judul }}</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <p class="informasi-description">
+                            {{ $informasi->deskripsi }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+        
+        <div class="mt-5 d-flex justify-content-center">
+            {{ $informasis->links('pagination::bootstrap-5') }}
+        </div>
+    @else
+        <div class="text-center py-5 my-5">
+            <div class="mb-4">
+                <i class="fas fa-newspaper fa-4x text-muted opacity-25"></i>
+            </div>
+            <h4 class="mb-2">Belum ada informasi</h4>
+            <p class="text-muted mb-0">Informasi sekolah akan ditampilkan di sini</p>
+        </div>
+    @endif
+</div>
+@endsection
+
 @section('styles')
 <style>
-    .bg-gradient-primary {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* Page Header */
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
     }
-    
-    .card:hover {
-        transform: translateY(-5px);
-        transition: all 0.3s ease;
+
+    .page-title {
+        font-size: 1.5rem !important;
+        font-weight: 700 !important;
+        color: #1f2937 !important;
+        margin-bottom: 8px !important;
     }
-    
-    .input-group-text {
-        border: none;
+
+    .page-subtitle {
+        font-size: 0.9rem !important;
+        color: #6b7280 !important;
     }
-    
-    .form-control:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-    }
-    /* Text-only info item */
-    .info-item {
-        border-left: 4px solid #667eea;
+
+    /* Modern Card Styles */
+    .informasi-card {
+        background: #ffffff;
         border-radius: 12px;
-        transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        position: relative;
     }
-    .info-item:hover {
-        background: #f8faff;
-        box-shadow: 0 8px 24px rgba(0,0,0,.06);
-        transform: translateY(-2px);
+    
+    .informasi-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #0d6efd;
     }
-    .info-title {
-        font-weight: 800;
-        color: #0f172a;
-        margin-bottom: .25rem;
-        line-height: 1.35;
+    
+    .card-header-custom {
+        padding: 1rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
     }
-    .info-title a { text-decoration: none; color: inherit; }
-    .info-title a:hover { color: #3b82f6; }
-    .info-meta { color: #6b7280; font-size: .875rem; }
-    .info-desc { color: #475569; font-size: .975rem; }
-    .info-bullet { width: 10px; height: 10px; background: #667eea; border-radius: 999px; display: inline-block; margin-right: .5rem; }
-    .info-date-pill {
-        background: #eef2ff;
-        color: #4338ca;
-        border: 1px solid #e0e7ff;
-        padding: 6px 10px;
-        border-radius: 999px;
-        font-size: .85rem;
+    
+    .icon-wrapper {
+        width: 44px;
+        height: 44px;
+        background: #0d6efd;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        box-shadow: 0 3px 10px rgba(13, 110, 253, 0.25);
+    }
+    
+    .header-content {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .informasi-title {
+        font-size: 0.95rem;
         font-weight: 700;
-        white-space: nowrap;
+        color: #1a1a1a;
+        margin: 0;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .card-body-custom {
+        padding: 1rem;
+    }
+    
+    .informasi-description {
+        color: #6c757d;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin: 0;
+        text-align: justify;
+        white-space: pre-line;
+    }
+
+    /* Pagination styles */
+    .pagination .page-link {
+        color: #0d6efd;
+        border: 1px solid #dee2e6;
+        margin: 0 5px;
+        border-radius: 8px !important;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: white;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* Empty state */
+    .informasi-empty { 
+        width: 100%;
+        text-align: center; 
+        padding: 3rem 1rem; 
+        background: #f8f9fa; 
+        border: 1px dashed #dee2e6; 
+        border-radius: 12px;
+        margin: 2rem 0;
+    }
+    
+    .informasi-empty i {
+        font-size: 3rem;
+        color: #adb5bd;
+        margin-bottom: 1rem;
+    }
+
+    /* Status badges */
+    .badge {
+        font-weight: 500;
+        padding: 0.35em 0.65em;
+        font-size: 0.75em;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.3rem !important;
+        }
+        
+        .page-subtitle {
+            font-size: 0.85rem !important;
+        }
+        
+        .card-header-custom {
+            padding: 0.85rem;
+        }
+        
+        .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+        
+        .informasi-title {
+            font-size: 0.9rem;
+        }
+        
+        .card-body-custom {
+            padding: 0.85rem;
+        }
+        
+        .informasi-description {
+            font-size: 0.8rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .informasi-card {
+            border-radius: 10px;
+        }
+        
+        .card-header-custom {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            padding: 0.75rem;
+        }
+        
+        .header-content {
+            text-align: center;
+        }
+        
+        .badge-status {
+            font-size: 0.6rem;
+        }
     }
 </style>
 @endsection
-
-@section('content')
-<!-- Hero Section -->
-<section class="hero-section bg-primary text-white">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 text-center">
-                <h1 class="fw-bold mb-3" style="font-size: 2rem;">
-                    <i class="fas fa-newspaper me-2"></i>
-                    Informasi Sekolah
-                </h1>
-                <p class="lead">Informasi terbaru dan penting seputar kegiatan sekolah SMKN 4 BOGOR</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Informasi List Section -->
-<section class="section-padding">
-    <div class="container">
-        <!-- Search and Filter Section -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="row align-items-center">
-                            <div class="col-12">
-                                <form action="{{ route('informasi.index') }}" method="GET" class="d-flex">
-                                    <div class="input-group">
-                                        <span class="input-group-text bg-primary text-white">
-                                            <i class="fas fa-search"></i>
-                                        </span>
-                                        <input type="text" name="search" class="form-control" 
-                                               placeholder="Cari informasi..." 
-                                               value="{{ request('search') }}">
-                                        <button type="submit" class="btn btn-primary">
-                                            <i class="fas fa-search me-1"></i>Cari
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="col-lg-10 mx-auto">
-                @forelse($informasis as $informasi)
-                <div class="card border-0 shadow-sm mb-3 info-item">
-                    <div class="card-body p-3 p-md-4">
-                        <div class="row">
-                            @if($informasi->gambar)
-                            <div class="col-md-3 mb-3 mb-md-0">
-                                <img src="{{ $informasi->gambar_url }}" alt="{{ $informasi->judul }}" 
-                                     class="img-fluid rounded" style="width: 100%; height: 150px; object-fit: cover;">
-                            </div>
-                            <div class="col-md-9">
-                            @else
-                            <div class="col-12">
-                            @endif
-                                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
-                                    <div class="me-md-3">
-                                        <div class="d-flex align-items-center mb-2">
-                                            <span class="info-date-pill me-2"><i class="fas fa-calendar-day me-1"></i>{{ $informasi->tanggal_posting->format('d F Y') }}</span>
-                                            <h5 class="info-title mb-0">
-                                                <a href="{{ route('informasi.show', $informasi->id) }}">{{ $informasi->judul }}</a>
-                                            </h5>
-                                        </div>
-                                        <p class="info-desc mb-0">{{ $informasi->deskripsi }}</p>
-                                    </div>
-                                    <div class="mt-3 mt-md-0">
-                                        <a href="{{ route('informasi.show', $informasi->id) }}" class="btn btn-primary btn-sm">
-                                            <i class="fas fa-book-open me-1"></i>Baca selengkapnya
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @empty
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-5 text-center">
-                        <i class="fas fa-newspaper text-muted mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="text-muted">Belum ada informasi</h5>
-                        <p class="text-muted">Informasi sekolah akan ditampilkan di sini</p>
-                    </div>
-                </div>
-                @endforelse
-            </div>
-        </div>
-
-        @if($informasis->hasPages())
-        <div class="d-flex justify-content-center mt-4">
-            {{ $informasis->links() }}
-        </div>
-        @endif
-    </div>
-</section>
-@endsection
-

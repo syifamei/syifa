@@ -32,8 +32,8 @@ class GalleryReportController extends Controller
 
         $fotos = $query->get();
 
-        // Get all registered users
-        $usersQuery = User::query();
+        // Get all registered users (only active users)
+        $usersQuery = User::where('is_active', true);
         if ($period === 'weekly') {
             $usersQuery->where('created_at', '>=', now()->subWeek());
         } elseif ($period === 'monthly') {
@@ -183,8 +183,8 @@ class GalleryReportController extends Controller
         
         $fotos = $query->get();
 
-        // Get users
-        $usersQuery = User::query();
+        // Get users (only active users)
+        $usersQuery = User::where('is_active', true);
         if ($period === 'weekly') {
             $usersQuery->where('created_at', '>=', now()->subWeek());
         } elseif ($period === 'monthly') {

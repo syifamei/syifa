@@ -14,61 +14,56 @@
         <div class="row g-4">
             @foreach($agendas as $agenda)
             <div class="col-md-6 col-lg-4">
-                <a href="{{ route('agenda.show', $agenda) }}" class="agenda-card-link">
-                    <div class="agenda-card h-100">
-                        <div class="card-header-custom">
-                            <div class="icon-wrapper">
-                                <i class="fas fa-calendar-alt"></i>
+                <div class="agenda-card h-100">
+                    <div class="card-header-custom">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="header-content">
+                            <h5 class="agenda-title">{{ $agenda->title }}</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <div class="info-item">
+                            <div class="info-icon bg-primary-soft">
+                                <i class="fas fa-calendar"></i>
                             </div>
-                            <div class="header-content">
-                                <span class="badge-status {{ $agenda->status == 'Aktif' ? 'badge-aktif' : 'badge-nonaktif' }}">
-                                    {{ $agenda->status ?? 'Aktif' }}
-                                </span>
-                                <h5 class="agenda-title">{{ $agenda->title }}</h5>
+                            <div class="info-text">
+                                <small>Tanggal</small>
+                                <strong>{{ $agenda->scheduled_at ? $agenda->scheduled_at->translatedFormat('D, d M Y') : '-' }}</strong>
                             </div>
                         </div>
                         
-                        <div class="card-body-custom">
-                            <div class="info-item">
-                                <div class="info-icon bg-primary-soft">
-                                    <i class="fas fa-calendar"></i>
-                                </div>
-                                <div class="info-text">
-                                    <small>Tanggal</small>
-                                    <strong>{{ $agenda->scheduled_at ? $agenda->scheduled_at->translatedFormat('D, d M Y') : '-' }}</strong>
-                                </div>
+                        @if($agenda->waktu)
+                        <div class="info-item">
+                            <div class="info-icon bg-info-soft">
+                                <i class="fas fa-clock"></i>
                             </div>
-                            
-                            @if($agenda->waktu)
-                            <div class="info-item">
-                                <div class="info-icon bg-info-soft">
-                                    <i class="fas fa-clock"></i>
-                                </div>
-                                <div class="info-text">
-                                    <small>Waktu</small>
-                                    <strong>{{ $agenda->waktu }}</strong>
-                                </div>
+                            <div class="info-text">
+                                <small>Waktu</small>
+                                <strong>{{ $agenda->waktu }}</strong>
                             </div>
-                            @endif
-                            
-                            @if($agenda->lokasi)
-                            <div class="info-item">
-                                <div class="info-icon bg-success-soft">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-                                <div class="info-text">
-                                    <small>Lokasi</small>
-                                    <strong>{{ $agenda->lokasi }}</strong>
-                                </div>
-                            </div>
-                            @endif
-                            
-                            <p class="agenda-description">
-                                {{ Str::limit(strip_tags($agenda->description), 80) }}
-                            </p>
                         </div>
+                        @endif
+                        
+                        @if($agenda->lokasi)
+                        <div class="info-item">
+                            <div class="info-icon bg-success-soft">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-text">
+                                <small>Lokasi</small>
+                                <strong>{{ $agenda->lokasi }}</strong>
+                            </div>
+                        </div>
+                        @endif
+                        
+                        <p class="agenda-description">
+                            {{ $agenda->description }}
+                        </p>
                     </div>
-                </a>
+                </div>
             </div>
             @endforeach
         </div>
@@ -109,21 +104,13 @@
     }
 
     /* Modern Card Styles */
-    .agenda-card-link {
-        text-decoration: none;
-        display: block;
-        height: 100%;
-    }
-    
     .agenda-card {
         background: #ffffff;
         border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: 1px solid rgba(0, 0, 0, 0.06);
         position: relative;
-        cursor: pointer;
     }
     
     .agenda-card::before {
@@ -133,12 +120,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, #0d6efd, #0dcaf0);
-    }
-
-    .agenda-card-link:hover .agenda-card {
-        transform: translateY(-6px);
-        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.12);
+        background: #0d6efd;
     }
     
     .card-header-custom {
@@ -153,7 +135,7 @@
     .icon-wrapper {
         width: 44px;
         height: 44px;
-        background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+        background: #0d6efd;
         border-radius: 10px;
         display: flex;
         align-items: center;
@@ -167,27 +149,6 @@
     .header-content {
         flex: 1;
         min-width: 0;
-    }
-    
-    .badge-status {
-        display: inline-block;
-        padding: 0.25rem 0.6rem;
-        border-radius: 12px;
-        font-size: 0.65rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
-        margin-bottom: 0.4rem;
-    }
-    
-    .badge-aktif {
-        background: linear-gradient(135deg, #d4edda, #c3e6cb);
-        color: #155724;
-    }
-    
-    .badge-nonaktif {
-        background: linear-gradient(135deg, #e2e3e5, #d6d8db);
-        color: #383d41;
     }
     
     .agenda-title {
@@ -214,12 +175,6 @@
         background: #f8f9fa;
         border-radius: 8px;
         margin-bottom: 0.5rem;
-        transition: all 0.2s ease;
-    }
-    
-    .info-item:hover {
-        background: #e9ecef;
-        transform: translateX(3px);
     }
     
     .info-icon {
@@ -275,26 +230,24 @@
     
     .agenda-description {
         color: #6c757d;
-        font-size: 0.8rem;
-        line-height: 1.5;
+        font-size: 0.875rem;
+        line-height: 1.6;
         margin: 0.75rem 0 0 0;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        text-align: justify;
+        white-space: pre-line;
     }
 
     /* Pagination styles */
     .pagination .page-link {
-        color: #4e54c8;
+        color: #0d6efd;
         border: 1px solid #dee2e6;
         margin: 0 5px;
         border-radius: 8px !important;
     }
 
     .pagination .page-item.active .page-link {
-        background-color: #4e54c8;
-        border-color: #4e54c8;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
         color: white;
     }
 
@@ -302,30 +255,6 @@
         background-color: #f8f9fa;
     }
 
-    /* Empty state */
-    .agenda-empty { 
-        width: 100%;
-        text-align: center; 
-        padding: 3rem 1rem; 
-        background: #f8f9fa; 
-        border: 1px dashed #dee2e6; 
-        border-radius: 12px;
-        margin: 2rem 0;
-    }
-    
-    .agenda-empty i {
-        font-size: 3rem;
-        color: #adb5bd;
-        margin-bottom: 1rem;
-    }
-
-    /* Status badges */
-    .badge {
-        font-weight: 500;
-        padding: 0.35em 0.65em;
-        font-size: 0.75em;
-    }
-    
     /* Responsive Design */
     @media (max-width: 768px) {
         .page-header {
@@ -378,8 +307,7 @@
         }
         
         .agenda-description {
-            font-size: 0.75rem;
-            margin-top: 0.5rem;
+            font-size: 0.8rem;
         }
     }
     
@@ -397,10 +325,6 @@
         
         .header-content {
             text-align: center;
-        }
-        
-        .badge-status {
-            font-size: 0.6rem;
         }
     }
 </style>

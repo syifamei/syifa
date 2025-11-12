@@ -29,7 +29,7 @@
             <div>
                 <h2 class="mb-0">
                     <i class="fas fa-tags me-2 text-primary"></i>
-                    Manajemen Kategori
+                    Kelola Kategori
                 </h2>
                 <p class="text-muted mb-0">Kelola kategori foto galeri</p>
             </div>
@@ -54,11 +54,7 @@
                             <i class="fas fa-tag"></i>
                         </div>
                         <div>
-                            <h6 class="mb-1">{{ $kategori->nama }}</h6>
-                            <small class="text-muted">
-                                ID: {{ $kategori->id }} • 
-                                Dibuat: {{ $kategori->created_at->format('d M Y') }}
-                            </small>
+                            <h6 class="mb-0">{{ $kategori->nama }}</h6>
                         </div>
                     </div>
                     

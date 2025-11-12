@@ -119,12 +119,10 @@
                         </div>
                 <div class="photo-details">
                     <h6 id="viewPhotoTitle" class="mb-2"></h6>
-                    <p id="viewPhotoDescription" class="text-muted small mb-2"></p>
                     <div class="d-flex justify-content-center align-items-center gap-1 flex-wrap">
                         <span id="viewPhotoCategory" class="badge bg-primary small"></span>
-                        <span id="viewPhotoCreatedAt" class="badge bg-light text-dark small"></span>
-                        </div>
                     </div>
+                </div>
                     </div>
         </div>
     </div>
@@ -164,7 +162,6 @@
                         <small class="text-muted small">Biarkan kosong jika tidak ingin mengubah foto</small>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small">Foto Saat Ini:</label>
                         <div class="text-center">
                             <img id="edit_current_photo" class="img-fluid rounded" style="max-height: 120px; object-fit: contain;">
                     </div>
@@ -549,9 +546,7 @@ async function viewPhoto(photoId) {
             const f = data.data;
             document.getElementById('viewPhotoImage').src = f.full_path ?? (`${location.origin}/storage/${f.path}`);
             document.getElementById('viewPhotoTitle').textContent = f.judul ?? '';
-            document.getElementById('viewPhotoDescription').textContent = 'Tidak ada deskripsi';
             document.getElementById('viewPhotoCategory').textContent = f.kategori?.nama ?? '—';
-            document.getElementById('viewPhotoCreatedAt').textContent = (new Date(f.created_at)).toLocaleString('id-ID');
             
             // Force cleanup before showing modal
             setTimeout(() => {

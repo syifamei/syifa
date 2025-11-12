@@ -54,9 +54,9 @@ Route::get('/kontak', function () {
     return view('kontak', compact('profile'));
 })->name('kontak');
 
-// Public Informasi Routes (DISABLED)
-// Route::get('/informasi', [InformasiController::class, 'publicIndex'])->name('informasi.index');
-// Route::get('/informasi/{informasi}', [InformasiController::class, 'publicShow'])->name('informasi.show');
+// Public Informasi Routes
+Route::get('/informasi', [InformasiController::class, 'publicIndex'])->name('informasi.index');
+Route::get('/informasi/{informasi}', [InformasiController::class, 'publicShow'])->name('informasi.show');
 
 // Public Agenda Routes
 Route::get('/agenda', [AgendaController::class, 'publicIndex'])->name('agenda.index');
@@ -129,8 +129,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Agenda Management
     Route::resource('agenda', AgendaController::class);
     
-    // Informasi Management (DISABLED)
-    // Route::resource('informasi', InformasiController::class);
+    // Informasi Management
+    Route::resource('informasi', InformasiController::class);
     
     
     // Contact Messages Management

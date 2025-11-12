@@ -248,7 +248,11 @@
     <!-- Statistics Overview -->
     <div class="section">
         <div class="section-title">Ringkasan Statistik Keseluruhan</div>
-        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ $totalUsers }}</div>
+                <div class="stat-label">User Aktif</div>
+            </div>
             <div class="stat-card">
                 <div class="stat-number">{{ $totalPhotos }}</div>
                 <div class="stat-label">Total Foto</div>
@@ -342,6 +346,49 @@
         </table>
     </div>
     @endif
+
+    <!-- Daftar User yang Sudah Register/Login (Aktif) -->
+    <div class="section page-break">
+        <div class="section-title">Daftar User yang Sudah Register/Login (Aktif)</div>
+        <p style="margin-bottom: 15px; font-style: italic; color: #4a5568; padding: 10px 12px; background: #dbeafe; border-left: 3px solid #3b82f6; border-radius: 4px;">
+            <strong>Informasi:</strong> Daftar ini menampilkan user yang sudah melakukan registrasi dan login dengan status akun <strong>aktif</strong> untuk periode <strong>{{ $period }}</strong>. User yang tidak aktif tidak ditampilkan dalam daftar ini.
+        </p>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th width="8%" class="text-center">No</th>
+                    <th width="25%">Nama Lengkap</th>
+                    <th width="20%">Username</th>
+                    <th width="27%">Email</th>
+                    <th width="20%" class="text-center">Tanggal Daftar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($users as $index => $user)
+                <tr>
+                    <td class="text-center">{{ $index + 1 }}</td>
+                    <td><strong>{{ $user->name }}</strong></td>
+                    <td>{{ $user->username ?? '-' }}</td>
+                    <td>{{ $user->email }}</td>
+                    <td class="text-center">{{ $user->created_at->format('d/m/Y') }}</td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="5" class="text-center" style="padding: 30px;">
+                        <em style="color: #9ca3af;">Tidak ada user aktif terdaftar pada periode ini</em>
+                    </td>
+                </tr>
+                @endforelse
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right"><strong>TOTAL USER AKTIF:</strong></td>
+                    <td class="text-center"><strong style="color: #3b82f6;">{{ $totalUsers }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
 
     <!-- Footer -->
     <div class="footer">

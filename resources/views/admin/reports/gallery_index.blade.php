@@ -8,7 +8,7 @@
     <!-- Filter dan Generate PDF -->
     <div class="card mb-4">
         <div class="card-header">
-            <h5 class="card-title mb-0">📊 Filter & Generate Laporan</h5>
+            <h5 class="card-title mb-0">Filter & Generate Laporan</h5>
         </div>
         <div class="card-body">
             <form method="GET" class="row g-3 align-items-end">
@@ -34,7 +34,7 @@
         <div class="col-md-3">
             <div class="card p-3 text-center bg-primary text-white">
                 <div class="fs-4 fw-bold">{{ $summary['total_users'] }}</div>
-                <div class="small">Total User Terdaftar</div>
+                <div class="small">User Aktif Terdaftar</div>
             </div>
         </div>
         <div class="col-md-3">
@@ -58,46 +58,52 @@
     </div>
 </div>
 
-<!-- Daftar User Terdaftar -->
+<!-- Daftar User Terdaftar yang Aktif -->
 <div class="card mb-4">
     <div class="card-header">
-        <h5 class="card-title mb-0">👥 Daftar User yang Sudah Register/Login</h5>
+        <h5 class="card-title mb-0">Daftar User yang Sudah Register/Login (Aktif)</h5>
     </div>
     <div class="card-body">
+        <div class="alert alert-info mb-3">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Informasi:</strong> Daftar ini menampilkan user yang sudah melakukan registrasi dan login dengan status akun <strong>aktif</strong>. User yang tidak aktif tidak ditampilkan dalam daftar ini.
+        </div>
         <div class="table-responsive">
             <table class="table table-striped table-hover">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Username</th>
-                        <th>Nama Lengkap</th>
-                        <th>Email</th>
-                        <th>Status</th>
-                        <th>Tanggal Daftar</th>
+                        <th width="5%">No</th>
+                        <th width="20%">Nama Lengkap</th>
+                        <th width="18%">Username</th>
+                        <th width="27%">Email</th>
+                        <th width="15%">No. Telepon</th>
+                        <th width="15%" class="text-center">Tanggal Daftar</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($users as $index => $user)
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td><strong>{{ $user->username ?? $user->name }}</strong></td>
-                        <td>{{ $user->name }}</td>
+                        <td><strong>{{ $user->name }}</strong></td>
+                        <td>{{ $user->username ?? '-' }}</td>
                         <td>{{ $user->email }}</td>
-                        <td>
-                            @if($user->is_active ?? true)
-                                <span class="badge bg-success">Aktif</span>
-                            @else
-                                <span class="badge bg-secondary">Tidak Aktif</span>
-                            @endif
-                        </td>
-                        <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
+                        <td>{{ $user->phone ?? '-' }}</td>
+                        <td class="text-center">{{ $user->created_at->format('d/m/Y') }}</td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted">Tidak ada user pada periode ini</td>
+                        <td colspan="6" class="text-center text-muted">Tidak ada user aktif terdaftar pada periode ini</td>
                     </tr>
                     @endforelse
                 </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th colspan="5" class="text-end">TOTAL USER AKTIF:</th>
+                        <th class="text-center">
+                            <span class="badge bg-primary fs-6">{{ $summary['total_users'] }}</span>
+                        </th>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>
@@ -106,7 +112,7 @@
 <!-- Laporan Like & Download per Kategori -->
 <div class="card">
     <div class="card-header bg-primary text-white">
-        <h5 class="card-title mb-0">📊 Laporan Like & Download Berdasarkan Kategori</h5>
+        <h5 class="card-title mb-0">Laporan Like & Download Berdasarkan Kategori</h5>
     </div>
     <div class="card-body">
         <div class="alert alert-info mb-3">
@@ -476,7 +482,7 @@
         }
 
         .card-body {
-            padding: 1rem;
+            padding: 0.75rem !important;
         }
 
         /* Form responsiveness */
@@ -499,26 +505,113 @@
         .table-responsive {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            margin: -0.75rem;
+            padding: 0.75rem;
         }
 
         .table {
-            font-size: 0.8rem;
+            font-size: 0.7rem !important;
+            min-width: 100%;
         }
 
         .table th,
         .table td {
-            padding: 0.7rem 0.5rem;
+            padding: 0.5rem 0.35rem !important;
             white-space: nowrap;
+            font-size: 0.7rem !important;
+        }
+        
+        .table th {
+            font-weight: 600 !important;
         }
 
         .badge {
-            font-size: 0.7rem;
-            padding: 0.35rem 0.6rem;
+            font-size: 0.65rem !important;
+            padding: 0.25rem 0.45rem !important;
+        }
+        
+        .badge.fs-6 {
+            font-size: 0.65rem !important;
         }
 
         /* Card adjustments */
         .card-header h5 {
-            font-size: 0.95rem;
+            font-size: 0.85rem !important;
+        }
+        
+        .card-header {
+            padding: 0.75rem !important;
+        }
+        
+        /* Alert responsiveness */
+        .alert {
+            padding: 0.6rem !important;
+            font-size: 0.75rem !important;
+        }
+        
+        .alert i {
+            font-size: 0.85rem !important;
+        }
+        
+        /* Tfoot responsiveness */
+        .table tfoot th {
+            font-size: 0.7rem !important;
+        }
+        
+        /* Icon sizing in badges */
+        .badge i.fas,
+        .badge i.fa {
+            font-size: 0.65rem !important;
+        }
+        
+        /* Table header specific */
+        .table thead {
+            font-size: 0.7rem !important;
+        }
+        
+        /* Make table header sticky for better mobile scrolling */
+        .table-responsive {
+            position: relative;
+        }
+        
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #212529 !important;
+            z-index: 10;
+        }
+        
+        /* Better text wrapping for long content */
+        .table td strong {
+            display: block;
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Minimum column widths for better readability */
+        .table th:first-child,
+        .table td:first-child {
+            min-width: 35px;
+        }
+        
+        /* Ensure tables have proper min-width for horizontal scroll */
+        .table {
+            min-width: 600px;
+        }
+        
+        /* Visual indicator for scrollable content */
+        .table-responsive::after {
+            content: '← Geser untuk melihat lebih banyak →';
+            display: block;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #6c757d;
+            padding: 0.4rem;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            margin-top: -0.75rem;
+            font-style: italic;
         }
     }
 
@@ -532,17 +625,46 @@
         }
 
         .table {
-            font-size: 0.75rem;
+            font-size: 0.65rem !important;
         }
 
         .table th,
         .table td {
-            padding: 0.6rem 0.4rem;
+            padding: 0.45rem 0.3rem !important;
+            font-size: 0.65rem !important;
         }
         
         .badge {
-            font-size: 0.65rem;
-            padding: 0.3rem 0.5rem;
+            font-size: 0.6rem !important;
+            padding: 0.2rem 0.4rem !important;
+        }
+        
+        .card-header h5 {
+            font-size: 0.8rem !important;
+        }
+        
+        .card-body {
+            padding: 0.65rem !important;
+        }
+        
+        .alert {
+            padding: 0.5rem !important;
+            font-size: 0.7rem !important;
+        }
+        
+        /* Icon in badges for very small screens */
+        .badge i.fas,
+        .badge i.fa {
+            font-size: 0.6rem !important;
+        }
+        
+        /* Table for very small screens */
+        .table {
+            min-width: 550px;
+        }
+        
+        .table td strong {
+            max-width: 80px;
         }
     }
 

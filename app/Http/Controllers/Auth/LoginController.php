@@ -57,9 +57,11 @@ class LoginController extends Controller
         }
 
         if (!$user) {
+            // Email tidak ditemukan di database - user belum pernah register
             return back()->withErrors([
-                'email' => 'Email atau password salah.',
-            ])->withInput($request->except('password'));
+                'email' => 'Email tidak ditemukan. Belum punya akun? Silakan daftar terlebih dahulu.',
+            ])->with('show_register', true)
+            ->withInput($request->except('password'));
         }
 
         // OTP verification disabled - no need to check is_active for regular users
@@ -91,9 +93,11 @@ class LoginController extends Controller
                 : redirect()->intended('/galeri');
         }
 
+        // Email ditemukan tapi password salah - user sudah pernah register
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ])->withInput($request->except('password'));
+            'email' => 'Password yang Anda masukkan salah. Silakan coba lagi dengan password yang benar.',
+        ])->with('wrong_password', true)
+        ->withInput($request->except('password'));
     }
 
     /**

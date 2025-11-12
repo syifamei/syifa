@@ -915,6 +915,11 @@
                         <span>Kelola Agenda</span>
                     </a>
                     
+                    <a class="nav-link {{ request()->routeIs('admin.informasi.*') ? 'active' : '' }}" href="{{ route('admin.informasi.index') }}">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Kelola Informasi</span>
+                    </a>
+                    
                     <a class="nav-link" href="{{ route('admin.logout') }}" onclick="return confirm('Yakin ingin logout?')">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>

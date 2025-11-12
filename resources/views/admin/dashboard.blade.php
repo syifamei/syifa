@@ -24,7 +24,7 @@
 
 <!-- Main Stats Cards - Responsive Grid -->
 <div class="row g-3 mb-4">
-    <div class="col-xl-4 col-lg-4 col-md-6">
+    <div class="col-xl-3 col-lg-6 col-md-6">
         <div class="stat-card stat-blue">
             <div class="stat-icon">
                 <i class="fas fa-images"></i>
@@ -39,7 +39,7 @@
         </div>
     </div>
     
-    <div class="col-xl-4 col-lg-4 col-md-6">
+    <div class="col-xl-3 col-lg-6 col-md-6">
         <div class="stat-card stat-green">
             <div class="stat-icon">
                 <i class="fas fa-calendar-alt"></i>
@@ -48,13 +48,28 @@
                 <div class="stat-number">{{ $totalAgenda ?? 0 }}</div>
                 <div class="stat-label">Total Agenda</div>
                 <div class="stat-badge">
-                    <i class="fas fa-clock"></i> Terjadwal
+                    <i class="fas fa-clock"></i> {{ $agendaAktif ?? 0 }} aktif
                 </div>
             </div>
         </div>
     </div>
     
-    <div class="col-xl-4 col-lg-4 col-md-6">
+    <div class="col-xl-3 col-lg-6 col-md-6">
+        <div class="stat-card stat-orange">
+            <div class="stat-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">{{ $totalInformasi ?? 0 }}</div>
+                <div class="stat-label">Total Informasi</div>
+                <div class="stat-badge">
+                    <i class="fas fa-check-circle"></i> {{ $informasiAktif ?? 0 }} aktif
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-lg-6 col-md-6">
         <div class="stat-card stat-purple">
             <div class="stat-icon">
                 <i class="fas fa-tags"></i>
@@ -73,7 +88,7 @@
 <!-- Content Sections - Responsive Layout -->
 <div class="row">
     <!-- Recent Photos - Mobile First -->
-    <div class="col-lg-8 mb-4">
+    <div class="col-lg-6 mb-4">
         <div class="content-card">
             <div class="content-header">
                 <div class="content-title">
@@ -88,7 +103,7 @@
             <div class="content-body">
                 @if($recentFotos->count() > 0)
                 <div class="gallery-grid">
-                    @foreach($recentFotos->take(6) as $foto)
+                    @foreach($recentFotos->take(4) as $foto)
                     <div class="gallery-item">
                         <div class="gallery-image">
                             <img src="{{ asset('storage/' . $foto->path) }}" alt="{{ $foto->judul }}">
@@ -121,7 +136,7 @@
     </div>
     
     <!-- Recent Agenda -->
-    <div class="col-lg-4 mb-4">
+    <div class="col-lg-3 mb-4">
         <div class="content-card">
             <div class="content-header">
                 <div class="content-title">
@@ -136,17 +151,13 @@
             <div class="content-body">
                 @if(isset($recentAgenda) && $recentAgenda->count() > 0)
                 <div class="agenda-list">
-                    @foreach($recentAgenda->take(5) as $agenda)
+                    @foreach($recentAgenda->take(4) as $agenda)
                     <div class="agenda-item">
                         <div class="agenda-icon">
                             <i class="fas fa-calendar-check"></i>
                         </div>
                         <div class="agenda-details">
-                            <h6 class="agenda-title">{{ Str::limit($agenda->title ?? $agenda->judul, 40) }}</h6>
-                            <p class="agenda-date">
-                                <i class="fas fa-clock"></i>
-                                {{ $agenda->scheduled_at ? $agenda->scheduled_at->format('d M Y') : ($agenda->tanggal ? $agenda->tanggal->format('d M Y') : '-') }}
-                            </p>
+                            <h6 class="agenda-title">{{ Str::limit($agenda->title ?? $agenda->judul, 50) }}</h6>
                         </div>
                     </div>
                     @endforeach
@@ -155,6 +166,43 @@
                 <div class="empty-state">
                     <i class="fas fa-calendar-alt"></i>
                     <p>Belum ada agenda</p>
+                </div>
+                @endif
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Informasi -->
+    <div class="col-lg-3 mb-4">
+        <div class="content-card">
+            <div class="content-header">
+                <div class="content-title">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Informasi Terbaru</span>
+                </div>
+                <a href="{{ route('admin.informasi.index') }}" class="btn-manage">
+                    <i class="fas fa-eye me-1"></i>
+                    Semua
+                </a>
+            </div>
+            <div class="content-body">
+                @if(isset($recentInformasi) && $recentInformasi->count() > 0)
+                <div class="agenda-list">
+                    @foreach($recentInformasi->take(4) as $informasi)
+                    <div class="agenda-item">
+                        <div class="agenda-icon" style="background: linear-gradient(135deg, #fd7e14, #e76300);">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="agenda-details">
+                            <h6 class="agenda-title">{{ Str::limit($informasi->judul, 50) }}</h6>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                @else
+                <div class="empty-state">
+                    <i class="fas fa-newspaper"></i>
+                    <p>Belum ada informasi</p>
                 </div>
                 @endif
             </div>
@@ -257,6 +305,10 @@
         background: linear-gradient(135deg, #198754, #157347);
     }
     
+    .stat-orange::before {
+        background: linear-gradient(135deg, #fd7e14, #e76300);
+    }
+    
     .stat-purple::before {
         background: linear-gradient(135deg, #6f42c1, #5a32a3);
     }
@@ -283,6 +335,11 @@
     .stat-green .stat-icon {
         background: linear-gradient(135deg, #198754, #157347);
         box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+    }
+    
+    .stat-orange .stat-icon {
+        background: linear-gradient(135deg, #fd7e14, #e76300);
+        box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
     }
     
     .stat-purple .stat-icon {
@@ -380,7 +437,7 @@
     /* Gallery Grid */
     .gallery-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
     }
     
